@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Nouns</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .noun-rainbow span { animation: rainbow 4s linear infinite; display: inline-block; }
+    .noun-rainbow span:nth-child(1) { animation-delay: 0s; }
+    .noun-rainbow span:nth-child(2) { animation-delay: 0.5s; }
+    .noun-rainbow span:nth-child(3) { animation-delay: 1s; }
+    .noun-rainbow span:nth-child(4) { animation-delay: 1.5s; }
+    .noun-rainbow span:nth-child(5) { animation-delay: 2s; }
+    @keyframes nounFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    .noun-icon-big { font-size: 5rem; text-align: center; animation: nounFloat 2.5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html" class="active">Nouns</a></li>
+        <li><a href="verbs.html">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="pronouns.html">Pronouns</a></li>
+        <li><a href="adverbs.html">Adverbs</a></li>
+        <li><a href="modal-verbs.html">Modals</a></li>
+        <li><a href="information-flow.html">Flow</a></li>
+        <li><a href="semantic-patterns.html">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">🏷️</div>
+      <h2 class="noun-rainbow"><span>N</span><span>o</span><span>u</span><span>n</span><span>s</span></h2>
+
+      <!-- Grammar Building Block: Noun Symbol -->
+      <div class="grammar-block">
+        <div class="block-row">
+          <div class="block-symbol noun-symbol">
+            <span class="symbol-icon">🏷️</span>
+            <span class="symbol-label">NOUN</span>
+          </div>
+          <div class="block-arrow">=</div>
+          <div class="block-meaning">
+            <span class="meaning-word">Person</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">Place</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">Animal</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">Thing</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">Idea</span>
+          </div>
+        </div>
+        <div class="block-example">
+          🏷️ <strong>Examples:</strong> <span class="grammar-noun">dog</span>, <span class="grammar-noun">Sarah</span>, <span class="grammar-noun">school</span>, <span class="grammar-noun">love</span>, <span class="grammar-noun">book</span>
+        </div>
+      </div>
+
+      <p>Nouns are <strong>naming words</strong>. They tell us the <strong>name</strong> of a <span class="grammar-noun">person</span>, <span class="grammar-noun">place</span>, <span class="grammar-noun">animal</span>, or <span class="grammar-noun">thing</span>. Everything you can see, touch, or think about has a name — and that name is a <strong>noun</strong>!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> If you can put "a", "an", or "the" in front of a word, it is probably a noun! For example: <em>a dog, an apple, the school.</em></p>
+      </div>
+
+      <h3>👤 Person Nouns</h3>
+      <p>These are names of people. Your name is a noun! Your teacher, your mom, your best friend — all nouns!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-noun">girl</span>, <span class="grammar-noun">teacher</span>, <span class="grammar-noun">doctor</span>, <span class="grammar-noun">Sam</span>, <span class="grammar-noun">mom</span>, <span class="grammar-noun">baby</span></p>
+        <p>📝 <em>The <span class="grammar-noun">girl</span> is reading a book.</em></p>
+      </div>
+
+      <h3>📍 Place Nouns</h3>
+      <p>These are names of places where you can go. Your house, your school, the park — all places are nouns!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-noun">school</span>, <span class="grammar-noun">park</span>, <span class="grammar-noun">home</span>, <span class="grammar-noun">store</span>, <span class="grammar-noun">zoo</span>, <span class="grammar-noun">beach</span></p>
+        <p>📝 <em>We went to the <span class="grammar-noun">park</span> after school.</em></p>
+      </div>
+
+      <h3>🐾 Animal Nouns</h3>
+      <p>Every animal has a name — cat, dog, elephant, butterfly. All of these are nouns!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-noun">cat</span>, <span class="grammar-noun">dog</span>, <span class="grammar-noun">elephant</span>, <span class="grammar-noun">fish</span>, <span class="grammar-noun">bird</span>, <span class="grammar-noun">lion</span></p>
+        <p>📝 <em>The <span class="grammar-noun">cat</span> is sleeping on the sofa.</em></p>
+      </div>
+
+      <h3>🎁 Thing Nouns</h3>
+      <p>Everything you can touch or see that is not a person, place, or animal is a thing noun. Toys, books, food, clothes — all things!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-noun">ball</span>, <span class="grammar-noun">book</span>, <span class="grammar-noun">table</span>, <span class="grammar-noun">car</span>, <span class="grammar-noun">pizza</span>, <span class="grammar-noun">pencil</span></p>
+        <p>📝 <em>I have a red <span class="grammar-noun">ball</span> and a blue <span class="grammar-noun">pencil</span>.</em></p>
+      </div>
+
+      <h3>🧠 Idea Nouns (Abstract Nouns)</h3>
+      <p>Some nouns are things you <strong>cannot touch</strong>! You can feel them inside your heart or think about them in your mind. These are called <span class="vocab-word" title="Abstract nouns: names of feelings or ideas you cannot touch">abstract nouns</span>.</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-noun">love</span>, <span class="grammar-noun">happiness</span>, <span class="grammar-noun">bravery</span>, <span class="grammar-noun">friendship</span>, <span class="grammar-noun">dream</span></p>
+        <p>📝 <em><span class="grammar-noun">Love</span> is the best feeling in the world!</em></p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> There are two types of nouns: <strong>common nouns</strong> (general names like <em>dog</em>, <em>city</em>) and <strong>proper nouns</strong> (specific names like <em>Buddy</em>, <em>London</em>). Proper nouns always start with a <strong>CAPITAL LETTER</strong>!</p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Noun Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ Which word is a <strong>noun</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) run &nbsp;&nbsp; B) <span class="grammar-noun">elephant</span> &nbsp;&nbsp; C) quickly</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> <span class="grammar-noun">elephant</span> — it is the name of an animal! "Run" is a verb and "quickly" is an adverb.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ Is "London" a common noun or a proper noun?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) Common noun &nbsp;&nbsp; B) Proper noun</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> <span class="grammar-noun">London</span> is a <strong>proper noun</strong> because it is the specific name of a city. Proper nouns always start with a capital letter!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ Which sentence has a <strong>person noun</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) The <span class="grammar-noun">cat</span> is sleeping. &nbsp;&nbsp; B) My <span class="grammar-noun">teacher</span> is very kind. &nbsp;&nbsp; C) I live in a <span class="grammar-noun">city</span>.</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "My <span class="grammar-noun">teacher</span> is very kind." <em>Teacher</em> is a person noun. (Cat = animal, city = place)
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ Fill in the blank: "I feel so much _____ when I play with my friends."</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-noun">table</span> &nbsp;&nbsp; B) <span class="grammar-noun">happiness</span> &nbsp;&nbsp; C) <span class="grammar-noun">dog</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <span class="grammar-noun">happiness</span> (or <span class="grammar-noun">joy</span>). These are idea nouns (abstract nouns) because you cannot touch them, but you can feel them!
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

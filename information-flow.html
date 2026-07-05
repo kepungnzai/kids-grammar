@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Information Flow</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes flowRight {
+      0% { transform: translateX(0); opacity: 1; }
+      50% { transform: translateX(20px); opacity: 0.7; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .flow-arrow { display: inline-block; animation: flowRight 1.5s ease-in-out infinite; font-size: 2rem; }
+    @keyframes highlightPulse {
+      0%, 100% { background-color: rgba(255, 167, 38, 0.1); }
+      50% { background-color: rgba(255, 167, 38, 0.3); }
+    }
+    .info-old { background-color: rgba(108, 99, 255, 0.12); padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .info-new { background-color: rgba(255, 101, 132, 0.12); padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .flow-diagram {
+      background: var(--white);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+    .flow-step {
+      display: inline-block;
+      background: var(--bg-gray);
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-sm);
+      margin: 0.3rem;
+      font-weight: 600;
+    }
+    .flow-step.old { border: 3px solid var(--primary); }
+    .flow-step.new { border: 3px solid var(--secondary); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html">Nouns</a></li>
+        <li><a href="verbs.html">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="modal-verbs.html">Modals</a></li>
+        <li><a href="information-flow.html" class="active">Flow</a></li>
+        <li><a href="semantic-patterns.html">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">🌊</div>
+      <h2>Information Flow <span class="flow-arrow">➡️</span> — How Sentences Flow Like a River!</h2>
+
+      <p>Have you ever noticed how a good story or a clear sentence moves smoothly from one idea to the next? This is called <strong>information flow</strong>. In English, we usually put <strong>old information</strong> (what we already know) first, and <strong>new information</strong> (what we are learning) at the end. This makes sentences easy to understand!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> Think of information flow like <strong>building with blocks</strong>. You put a block you already have down first, then add a new block on top. The reader's brain works the same way — start with what they know, then give them something new!</p>
+      </div>
+
+      <!-- SECTION 1: Given (Old) vs New Information -->
+      <h3>🧩 Old Information vs. New Information</h3>
+      <p>Every sentence has two kinds of information:</p>
+      <p>🔵 <strong>Old information</strong> (<span class="info-old">given</span>) — something the reader already knows from before</p>
+      <p>🔴 <strong>New information</strong> (<span class="info-new">new</span>) — the fresh idea you want to tell the reader</p>
+
+      <div class="example-box">
+        <p><strong>Example 1 — A Simple Flow:</strong></p>
+        <p>📝 <span class="info-old">I have a pet dog.</span> <span class="info-new">His name is Max.</span></p>
+        <p><em>Sentence 1 introduces "a pet dog" (new). Sentence 2 starts with "His" (old = the dog) and adds "name is Max" (new). Smooth flow!</em></p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>Example 2 — Bad Flow vs. Good Flow:</strong></p>
+        <p>❌ <em><span class="info-new">A red ball</span> was bought by <span class="info-old">my sister</span>. <span class="info-new">Her name</span> is <span class="info-old">Anna</span>.</em> (Confusing! New information comes first.)</p>
+        <p>✅ <em><span class="info-old">My sister Anna</span> <span class="info-new">bought a red ball</span>. <span class="info-old">The ball</span> <span class="info-new">has white stripes on it</span>.</em> (Clear! Old → New → Old → New)</p>
+      </div>
+
+      <!-- SECTION 2: Topic-Comment Structure -->
+      <h3>🎯 Topic & Comment — What vs. What About It</h3>
+      <p>In English, every sentence has a <strong>topic</strong> (what the sentence is about) and a <strong>comment</strong> (what you say about the topic). This is the most natural way to organize information!</p>
+
+      <div class="flow-diagram">
+        <div>
+          <span class="flow-step old">📌 TOPIC</span>
+          <span class="flow-arrow" style="font-size:1.5rem;">➡️</span>
+          <span class="flow-step new">💬 COMMENT</span>
+        </div>
+        <p style="margin-top:0.8rem; color:var(--text-muted);">"What are we talking about?" → "What about it?"</p>
+      </div>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Sentence</th>
+          <th>🟦 Topic (What we talk about)</th>
+          <th>🟥 Comment (What we say)</th>
+        </tr>
+        <tr>
+          <td>The cat is sleeping.</td>
+          <td><span class="info-old">The cat</span></td>
+          <td><span class="info-new">is sleeping</span></td>
+        </tr>
+        <tr>
+          <td>She loves ice cream.</td>
+          <td><span class="info-old">She</span></td>
+          <td><span class="info-new">loves ice cream</span></td>
+        </tr>
+        <tr>
+          <td>My school has a big library.</td>
+          <td><span class="info-old">My school</span></td>
+          <td><span class="info-new">has a big library</span></td>
+        </tr>
+        <tr>
+          <td>That book is very funny.</td>
+          <td><span class="info-old">That book</span></td>
+          <td><span class="info-new">is very funny</span></td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> In English, the <strong>topic</strong> almost always comes <strong>first</strong> in a sentence. This is why we say "The dog ran away" not "Ran away the dog." English is a <strong>"topic-first"</strong> language!</p>
+      </div>
+
+      <!-- SECTION 3: Flow in Stories -->
+      <h3>📖 How Information Flows in a Story</h3>
+      <p>Let's look at a short story and see how information flows from old to new, sentence by sentence:</p>
+
+      <div class="example-box">
+        <p>1️⃣ <span class="info-old">Once upon a time, there was <strong>a little girl</strong></span>. (introduces new character)</p>
+        <p>2️⃣ <span class="info-old"><strong>The girl</strong></span> <span class="info-new">lived in a small cottage</span>. (old = the girl, new = cottage)</p>
+        <p>3️⃣ <span class="info-old"><strong>The cottage</strong></span> <span class="info-new">was in a dark forest</span>. (old = the cottage, new = forest)</p>
+        <p>4️⃣ <span class="info-old"><strong>In the forest</strong></span> <span class="info-new">lived a friendly wolf</span>. (old = forest, new = wolf)</p>
+        <p>5️⃣ <span class="info-old"><strong>The wolf</strong></span> <span class="info-new">had big, kind eyes</span>. (old = wolf, new = eyes)</p>
+        <p><strong>See how each sentence picks up something old from before and adds something new? That's good information flow!</strong></p>
+      </div>
+
+      <!-- SECTION 4: Putting the Most Important Information Last -->
+      <h3>🏁 The "End Focus" Rule</h3>
+      <p>In English, the most <strong>important</strong> or <strong>newsworthy</strong> information usually comes at the <strong>end</strong> of the sentence. This is called <strong>end focus</strong>. The end is where the reader pays the most attention!</p>
+
+      <div class="example-box">
+        <p>📝 <em>I saw <strong>a shooting star</strong> last night.</em> (the most important thing — the shooting star — is at the end)</p>
+        <p>📝 <em>My favorite food is <strong>pizza with extra cheese</strong>.</em> (the specific detail is at the end)</p>
+        <p>📝 <em>The winner of the race was <strong>my best friend Tom</strong>.</em> (the surprise reveal is at the end)</p>
+      </div>
+
+      <!-- SECTION 5: How We Organize Descriptions -->
+      <h3>📋 Ordering Information — What Comes First?</h3>
+      <p>When describing something in English, we follow a natural order. Think of it as a <strong>shopping list</strong> for describing things!</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Order</th>
+          <th>Type</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td>1st</td>
+          <td><strong>Opinion</strong> (how you feel about it)</td>
+          <td>a <span class="grammar-adjective">beautiful</span></td>
+        </tr>
+        <tr>
+          <td>2nd</td>
+          <td><strong>Size</strong> (how big)</td>
+          <td><span class="grammar-adjective">big</span></td>
+        </tr>
+        <tr>
+          <td>3rd</td>
+          <td><strong>Age</strong> (how old)</td>
+          <td><span class="grammar-adjective">old</span></td>
+        </tr>
+        <tr>
+          <td>4th</td>
+          <td><strong>Color</strong> (what color)</td>
+          <td><span class="grammar-adjective">red</span></td>
+        </tr>
+        <tr>
+          <td>5th</td>
+          <td><strong>Material</strong> (what it is made of)</td>
+          <td><span class="grammar-adjective">woolen</span></td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td><strong>Noun</strong> (the thing itself)</td>
+          <td><span class="grammar-noun">blanket</span></td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <p>📝 <em>She wore a <span class="grammar-adjective">beautiful</span> <span class="grammar-adjective">big</span> <span class="grammar-adjective">old</span> <span class="grammar-adjective">red</span> <span class="grammar-adjective">woolen</span> <span class="grammar-noun">blanket</span>.</em></p>
+        <p>✅ Opinion → Size → Age → Color → Material → Noun</p>
+        <p>❌ NOT: <em>a woolen red old big beautiful blanket</em> (sounds wrong!)</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> Native English speakers follow these rules without even thinking about it! If you say "a green big ball," it sounds strange to an English speaker. They would say "a big green ball" — size before color!</p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Information Flow Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ In English, which comes first in a sentence — <strong>old information</strong> or <strong>new information</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) New information &nbsp;&nbsp; B) <strong>Old information</strong> &nbsp;&nbsp; C) It doesn't matter</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <strong>Old information</strong> (what the reader already knows) comes first. Then we add <strong>new information</strong>. This makes sentences easier to follow!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ In the sentence "My mom baked a cake," what is the <strong>topic</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) baked a cake &nbsp;&nbsp; B) <strong>My mom</strong> &nbsp;&nbsp; C) a cake</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <strong>Topic:</strong> "My mom" (what we are talking about). <strong>Comment:</strong> "baked a cake" (what we say about her). Topic comes first!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ Which order sounds correct in English?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) a white little cute rabbit &nbsp;&nbsp; B) a <span class="grammar-adjective">cute</span> <span class="grammar-adjective">little</span> <span class="grammar-adjective">white</span> <span class="grammar-noun">rabbit</span> &nbsp;&nbsp; C) a rabbit cute little white</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — opinion (cute) → size (little) → color (white) → noun (rabbit). The wrong order "a white little cute rabbit" sounds very strange!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ Why does this story have bad information flow? "A car hit a tree. The tree was old. A man was driving the car."</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) Too many words &nbsp;&nbsp; B) Each sentence introduces NEW topics instead of building on OLD ones &nbsp;&nbsp; C) The sentences are too short</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — The flow is confusing because each sentence introduces NEW topics instead of building on OLD ones. Better flow: "<span class="info-old">A man</span> was driving <span class="info-new">his car</span>. <span class="info-old">The car</span> hit <span class="info-new">a tree</span>. <span class="info-old">The tree</span> was <span class="info-new">very old</span>."
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

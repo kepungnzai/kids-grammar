@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Pronouns</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes swap {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+    .swap-anim { display: inline-block; animation: swap 1.5s ease-in-out infinite; }
+    @keyframes pronounBounce {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-8px); }
+      50% { transform: translateY(0); }
+      75% { transform: translateY(-5px); }
+    }
+    .pronoun-bounce { display: inline-block; animation: pronounBounce 2s ease-in-out infinite; }
+    .pronoun-bounce:nth-child(2) { animation-delay: 0.3s; }
+    .pronoun-bounce:nth-child(3) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html">Nouns</a></li>
+        <li><a href="verbs.html">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="pronouns.html" class="active">Pronouns</a></li>
+        <li><a href="adverbs.html">Adverbs</a></li>
+        <li><a href="modal-verbs.html">Modals</a></li>
+        <li><a href="information-flow.html">Flow</a></li>
+        <li><a href="semantic-patterns.html">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">👤</div>
+      <h2>Pronouns <span class="swap-anim">🔄</span> — Word Stand-Ins!</h2>
+
+      <!-- Grammar Building Block: Pronoun Symbol -->
+      <div class="grammar-block">
+        <div class="block-row">
+          <div class="block-symbol pronoun-symbol">
+            <span class="symbol-icon">👤</span>
+            <span class="symbol-label">PRONOUN</span>
+          </div>
+          <div class="block-arrow">=</div>
+          <div class="block-meaning">
+            <span class="meaning-word">Replaces a Noun</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">Stops repetition</span>
+          </div>
+        </div>
+        <div class="block-example">
+          👤 <strong>Examples:</strong> <span class="grammar-pronoun">I</span>, <span class="grammar-pronoun">you</span>, <span class="grammar-pronoun">he</span>, <span class="grammar-pronoun">she</span>, <span class="grammar-pronoun">it</span>, <span class="grammar-pronoun">we</span>, <span class="grammar-pronoun">they</span>
+        </div>
+      </div>
+
+      <!-- Pronoun replaces Noun -->
+      <div class="grammar-describe" style="background:linear-gradient(135deg,#fff3e0 0%,#e3f2fd 100%);border-color:#fb8c00;">
+        <div class="combo-symbol" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:3px solid #1e88e5;">
+          <span class="combo-icon">🏷️</span>
+          <span class="combo-label" style="color:#1565c0;">NOUN</span>
+        </div>
+        <span class="combo-plus">→</span>
+        <div class="combo-symbol" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:3px solid #fb8c00;">
+          <span class="combo-icon">👤</span>
+          <span class="combo-label" style="color:#e65100;">PRONOUN</span>
+        </div>
+        <span class="combo-equals">=</span>
+        <div class="combo-result" style="background:linear-gradient(135deg,#fb8c00,#ffa726);">
+          <span class="combo-icon">🔄</span>
+          <span class="combo-label">NO REPETITION!</span>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-left-color:#fb8c00;">
+        <p><strong>🔄 Swap It!</strong> Pronouns take the place of nouns so we don't have to repeat names. <br>📝 <em><span class="grammar-noun">Sarah</span> is happy. → <span class="grammar-pronoun">She</span> is happy.</em> 🏷️ → 👤</p>
+      </div>
+
+      <p>Pronouns are words that <strong>take the place</strong> of a noun. Instead of saying a name over and over again, we use a pronoun! For example, instead of saying "Sarah is happy. Sarah is playing," we can say "Sarah is happy. <span class="grammar-pronoun">She</span> is playing."</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> Think of pronouns as <strong>helpers</strong> that stop you from repeating the same name again and again. They make sentences shorter and sound better!</p>
+      </div>
+
+      <h3>👦👧 Subject Pronouns</h3>
+      <p>These pronouns are the <strong>doers</strong> of the action. They come before the verb and tell us <em>who</em> is doing something.</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Pronoun</th>
+          <th>Replaces</th>
+          <th>Example Sentence</th>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">I</span></td>
+          <td>Yourself (always capital I!)</td>
+          <td><span class="grammar-pronoun">I</span> love to read books.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">You</span></td>
+          <td>The person you are talking to</td>
+          <td><span class="grammar-pronoun">You</span> are my best friend.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">He</span></td>
+          <td>A boy or man</td>
+          <td><span class="grammar-pronoun">He</span> plays soccer very well.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">She</span></td>
+          <td>A girl or woman</td>
+          <td><span class="grammar-pronoun">She</span> sings beautifully.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">It</span></td>
+          <td>An animal or thing</td>
+          <td><span class="grammar-pronoun">It</span> is a very cute puppy!</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">We</span></td>
+          <td>Me + other people</td>
+          <td><span class="grammar-pronoun">We</span> are going to the park.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">They</span></td>
+          <td>More than one person</td>
+          <td><span class="grammar-pronoun">They</span> are my classmates.</td>
+        </tr>
+      </table>
+
+      <h3>🎯 Object Pronouns</h3>
+      <p>These pronouns <strong>receive</strong> the action. They come <em>after</em> the verb or after words like "to", "for", "with".</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Object Pronoun</th>
+          <th>Example Sentence</th>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">me</span></td>
+          <td>Mom gave <span class="grammar-pronoun">me</span> a hug.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">you</span></td>
+          <td>I made this for <span class="grammar-pronoun">you</span>!</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">him</span></td>
+          <td>The dog ran to <span class="grammar-pronoun">him</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">her</span></td>
+          <td>Dad called <span class="grammar-pronoun">her</span> for dinner.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">it</span></td>
+          <td>Please put <span class="grammar-pronoun">it</span> on the table.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">us</span></td>
+          <td>The teacher helped <span class="grammar-pronoun">us</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-pronoun">them</span></td>
+          <td>I can see <span class="grammar-pronoun">them</span> from here.</td>
+        </tr>
+      </table>
+
+      <h3>🔄 Let's See Pronouns in Action!</h3>
+      <p>Watch how pronouns replace nouns and make sentences better:</p>
+      <div class="example-box">
+        <p><strong>Without pronouns (sounds repetitive):</strong></p>
+        <p>❌ <em><span class="grammar-noun">Tom</span> is my friend. <span class="grammar-noun">Tom</span> likes pizza. I gave the pizza to <span class="grammar-noun">Tom</span>.</em></p>
+        <p><strong>With pronouns (much better!):</strong></p>
+        <p>✅ <em><span class="grammar-noun">Tom</span> is my friend. <span class="grammar-pronoun">He</span> likes pizza. I gave it to <span class="grammar-pronoun">him</span>.</em></p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> The word "I" is <strong>always</strong> a capital letter in English! Even in the middle of a sentence. For example: "My friend and <strong>I</strong> love to play games."</p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Pronoun Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ Which word is a <strong>pronoun</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-noun">table</span> &nbsp;&nbsp; B) <span class="grammar-pronoun">she</span> &nbsp;&nbsp; C) <span class="grammar-adjective">beautiful</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <span class="grammar-pronoun">she</span> replaces the name of a girl or woman! "Table" is a noun and "beautiful" is an adjective.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ What pronoun can replace the words "the children"?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-pronoun">It</span> &nbsp;&nbsp; B) <span class="grammar-pronoun">He</span> &nbsp;&nbsp; C) <span class="grammar-pronoun">They</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> C — <span class="grammar-pronoun">They</span>. "The children" means more than one child, so we use "they"! Example: "The children are playing. <span class="grammar-pronoun">They</span> are having fun."
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ Which sentence uses the pronoun <strong>correctly</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-pronoun">Me</span> is going to school. &nbsp;&nbsp; B) <span class="grammar-pronoun">She</span> is reading a story. &nbsp;&nbsp; C) <span class="grammar-pronoun">Him</span> likes pizza.</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "<span class="grammar-pronoun">She</span> is reading a story." <em>She</em> is a subject pronoun that comes before the verb. (A and C use object pronouns as subjects, which is wrong!)
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ Fill in the blank with the correct object pronoun: "I made a gift for ____." (talking about your mom)</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-pronoun">she</span> &nbsp;&nbsp; B) <span class="grammar-pronoun">her</span> &nbsp;&nbsp; C) <span class="grammar-pronoun">he</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — I made a gift for <span class="grammar-pronoun">her</span>. We use "her" because "mom" is a girl/woman, and it comes after the word "for" (object position).
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

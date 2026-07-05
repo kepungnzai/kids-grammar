@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Verbs</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes verbRun {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(15px); }
+      100% { transform: translateX(0); }
+    }
+    .verb-run-anim { display: inline-block; animation: verbRun 0.6s ease-in-out infinite; }
+    @keyframes verbJump {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .verb-jump-anim { display: inline-block; animation: verbJump 0.8s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html">Nouns</a></li>
+        <li><a href="verbs.html" class="active">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="pronouns.html">Pronouns</a></li>
+        <li><a href="adverbs.html">Adverbs</a></li>
+        <li><a href="modal-verbs.html">Modals</a></li>
+        <li><a href="information-flow.html">Flow</a></li>
+        <li><a href="semantic-patterns.html">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">🏃</div>
+      <h2>Verbs <span style="font-size:1.8rem;">— <span class="verb-run-anim">🏃</span> Ready, Get Set and Action!</span></h2>
+
+      <!-- Grammar Building Block: Verb Symbol -->
+      <div class="grammar-block">
+        <div class="block-row">
+          <div class="block-symbol verb-symbol">
+            <span class="symbol-icon">🏃</span>
+            <span class="symbol-label">VERB</span>
+          </div>
+          <div class="block-arrow">=</div>
+          <div class="block-meaning">
+            <span class="meaning-word">Action</span>
+            <span class="meaning-sep">·</span>
+            <span class="meaning-word">What someone does</span>
+          </div>
+        </div>
+        <div class="block-example">
+          🏃 <strong>Examples:</strong> <span class="grammar-verb">run</span>, <span class="grammar-verb">think</span>, <span class="grammar-verb">say</span>, <span class="grammar-verb">is</span>, <span class="grammar-verb">eat</span>
+        </div>
+      </div>
+
+      <!-- Verb + Noun = Complete Idea -->
+      <div class="grammar-combo">
+        <div class="combo-symbol" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:3px solid #1e88e5;">
+          <span class="combo-icon">🏷️</span>
+          <span class="combo-label" style="color:#1565c0;">NOUN</span>
+        </div>
+        <span class="combo-plus">+</span>
+        <div class="combo-symbol" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);border:3px solid #e91e63;">
+          <span class="combo-icon">🏃</span>
+          <span class="combo-label" style="color:#c2185b;">VERB</span>
+        </div>
+        <span class="combo-equals">=</span>
+        <div class="combo-result">
+          <span class="combo-icon">✅</span>
+          <span class="combo-label">COMPLETE SENTENCE!</span>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-left-color:#e91e63;">
+        <p><strong>🎬 Ready, Get Set and Action!</strong> Every sentence needs a <strong>noun</strong> (who?) and a <strong>verb</strong> (what are they doing?). Together they make a complete sentence! <br>📝 <em>The <span class="grammar-noun">dog</span> <span class="grammar-verb">runs</span>. → 🏷️ Noun + 🏃 Verb = ✅</em></p>
+      </div>
+
+      <p>Verbs are <strong>action words</strong>. They tell us what someone or something <span class="grammar-verb">does</span>. Every complete sentence <span class="grammar-verb">needs</span> a verb. Without a verb, you cannot have a sentence!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> Ask yourself: "What is happening?" or "What is the person doing?" The answer is usually the verb! For example: <em>The boy <span class="grammar-verb">runs</span>. (What is he doing? He runs!)</em></p>
+      </div>
+
+      <h3>🏃 Physical Actions</h3>
+      <p>These are verbs where you can see the action happening. You can watch someone do them!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-verb">run</span>, <span class="grammar-verb">jump</span>, <span class="grammar-verb">eat</span>, <span class="grammar-verb">sleep</span>, <span class="grammar-verb">draw</span>, <span class="grammar-verb">dance</span>, <span class="grammar-verb">swim</span></p>
+        <p>📝 <em>The cat <span class="grammar-verb">sleeps</span> on the warm rug.</em></p>
+        <p>📝 <em>We <span class="grammar-verb">dance</span> to the happy music!</em></p>
+      </div>
+
+      <h3>💭 Mental Actions</h3>
+      <p>Some verbs happen <strong>inside your brain</strong>! You cannot see these actions, but they are still actions.</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-verb">think</span>, <span class="grammar-verb">know</span>, <span class="grammar-verb">believe</span>, <span class="grammar-verb">remember</span>, <span class="grammar-verb">understand</span>, <span class="grammar-verb">imagine</span></p>
+        <p>📝 <em>I <span class="grammar-verb">think</span> about my favorite game.</em></p>
+        <p>📝 <em>Do you <span class="grammar-verb">remember</span> the story?</em></p>
+      </div>
+
+      <h3>🗣️ Speaking Verbs</h3>
+      <p>These verbs are about using your voice to communicate. We use them every day!</p>
+      <div class="example-box">
+        <p><strong>Examples:</strong> <span class="grammar-verb">say</span>, <span class="grammar-verb">tell</span>, <span class="grammar-verb">ask</span>, <span class="grammar-verb">shout</span>, <span class="grammar-verb">whisper</span>, <span class="grammar-verb">sing</span></p>
+        <p>📝 <em>Mom <span class="grammar-verb">said</span>, "Time for dinner!"</em></p>
+        <p>📝 <em>The birds <span class="grammar-verb">sing</span> every morning.</em></p>
+      </div>
+
+      <h3>🤔 "To Be" Verbs (State of Being)</h3>
+      <p>These special verbs don't show action — they tell us what something <strong>is</strong>. They are like a giant equals sign (=)!</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Pronoun</th>
+          <th>"To Be" Verb</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td>I</td>
+          <td><span class="grammar-verb">am</span></td>
+          <td>I <span class="grammar-verb">am</span> a student.</td>
+        </tr>
+        <tr>
+          <td>You</td>
+          <td><span class="grammar-verb">are</span></td>
+          <td>You <span class="grammar-verb">are</span> my friend.</td>
+        </tr>
+        <tr>
+          <td>He / She / It</td>
+          <td><span class="grammar-verb">is</span></td>
+          <td>She <span class="grammar-verb">is</span> happy.</td>
+        </tr>
+        <tr>
+          <td>We</td>
+          <td><span class="grammar-verb">are</span></td>
+          <td>We <span class="grammar-verb">are</span> ready!</td>
+        </tr>
+        <tr>
+          <td>They</td>
+          <td><span class="grammar-verb">are</span></td>
+          <td>They <span class="grammar-verb">are</span> playing outside.</td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> A verb can change its form depending on <strong>when</strong> the action happens! This is called <span class="vocab-word" title="Tense: tells us when the action happens — past, present, or future.">tense</span>.</p>
+        <p>📝 <em>Today I <span class="grammar-verb">walk</span>. (present)</em></p>
+        <p>📝 <em>Yesterday I <span class="grammar-verb">walked</span>. (past)</em></p>
+        <p>📝 <em>Tomorrow I will <span class="grammar-verb">walk</span>. (future)</em></p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Verb Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ Which word is a <strong>verb</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-noun">table</span> &nbsp;&nbsp; B) <span class="grammar-verb">swim</span> &nbsp;&nbsp; C) <span class="grammar-adjective">blue</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <span class="grammar-verb">swim</span> is an action word! "Table" is a noun and "blue" is an adjective.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ Fill in the blank with the correct "to be" verb: "She ____ my best friend."</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) am &nbsp;&nbsp; B) are &nbsp;&nbsp; C) <span class="grammar-verb">is</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> C — She <span class="grammar-verb">is</span> my best friend. We use "is" with he, she, and it!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ Which sentence has a <strong>mental action</strong> verb?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) The cat <span class="grammar-verb">sleeps</span> on the rug. &nbsp;&nbsp; B) I <span class="grammar-verb">think</span> this is fun! &nbsp;&nbsp; C) We <span class="grammar-verb">dance</span> to music.</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "I <span class="grammar-verb">think</span> this is fun!" <em>Think</em> is a mental action because it happens inside your brain.
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ What is the past tense of the verb "jump"?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-verb">jump</span> &nbsp;&nbsp; B) <span class="grammar-verb">jumping</span> &nbsp;&nbsp; C) <span class="grammar-verb">jumped</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> C — <span class="grammar-verb">jumped</span>. We add "-ed" to make the past tense! Example: "Yesterday I jumped on the trampoline."
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

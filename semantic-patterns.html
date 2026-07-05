@@ -1,0 +1,360 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Semantic Patterns</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes patternPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pattern-card {
+      background: var(--white);
+      border: 2px solid var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.5rem;
+      margin: 1rem 0;
+      transition: var(--transition);
+      animation: patternPulse 3s ease-in-out infinite;
+    }
+    .pattern-card:hover { box-shadow: var(--shadow-sm); border-color: var(--primary); }
+    .pattern-name { font-weight: 800; font-size: 1.2rem; color: var(--primary); display: block; margin-bottom: 0.3rem; }
+    .pattern-formula { font-family: monospace; font-size: 1.1rem; background: var(--bg-gray); padding: 0.3rem 0.8rem; border-radius: 6px; display: inline-block; margin: 0.3rem 0; }
+    @keyframes matchAnim {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .match-highlight {
+      background: linear-gradient(90deg, rgba(108,99,255,0.15), rgba(255,101,132,0.15), rgba(108,99,255,0.15));
+      background-size: 200% 200%;
+      animation: matchAnim 2s ease-in-out infinite;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html">Nouns</a></li>
+        <li><a href="verbs.html">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="modal-verbs.html">Modals</a></li>
+        <li><a href="information-flow.html">Flow</a></li>
+        <li><a href="semantic-patterns.html" class="active">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">🧩</div>
+      <h2>Semantic Patterns 🧩 — How Words Work Together!</h2>
+
+      <p><strong>Semantic patterns</strong> are the ways that words with similar <strong>meanings</strong> (semantics = meaning) fit together in sentences. Just like puzzle pieces, some words naturally go together, and some patterns repeat again and again in English. Learning these patterns helps you <strong>guess</strong> what word comes next and <strong>understand</strong> sentences faster!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> "Semantic" is a fancy word that means <strong>"related to meaning"</strong>. So "semantic patterns" are simply <strong>meaning patterns</strong> — the way words with certain meanings like to hang out together in sentences!</p>
+      </div>
+
+      <!-- PATTERN 1: Agent-Action-Patient -->
+      <h3>🎭 Pattern 1: Who Does What to Whom? (Agent → Action → Patient)</h3>
+      <p>This is the most common pattern in English. Every sentence has a <strong>doer</strong> (agent), an <strong>action</strong> (verb), and a <strong>receiver</strong> (patient).</p>
+
+      <div class="pattern-card">
+        <span class="pattern-name">🎯 Agent → Action → Patient</span>
+        <span class="pattern-formula">[Who?] + [Does what?] + [To whom/what?]</span>
+        <p style="margin-top:0.8rem;">📝 <em><span class="grammar-noun">The boy</span> <span class="grammar-verb">kicked</span> <span class="grammar-noun">the ball</span>.</em></p>
+        <p>🔵 <strong>Agent</strong> = The boy (the doer) → 🟢 <strong>Action</strong> = kicked → 🔴 <strong>Patient</strong> = the ball (the receiver)</p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>More Examples:</strong></p>
+        <p>📝 <em><span class="grammar-noun">Mom</span> <span class="grammar-verb">baked</span> <span class="grammar-noun">a cake</span>.</em> (Mom = agent, baked = action, a cake = patient)</p>
+        <p>📝 <em><span class="grammar-noun">The cat</span> <span class="grammar-verb">chased</span> <span class="grammar-noun">the mouse</span>.</em> (cat = agent, chased = action, mouse = patient)</p>
+        <p>📝 <em><span class="grammar-noun">My friend</span> <span class="grammar-verb">drew</span> <span class="grammar-noun">a beautiful picture</span>.</em></p>
+      </div>
+
+      <!-- PATTERN 2: Subject-Verb-Object (SVO) -->
+      <h3>📐 Pattern 2: Subject → Verb → Object (SVO)</h3>
+      <p>This is the <strong>basic sentence pattern</strong> of English. Almost every English sentence follows this order!</p>
+
+      <div class="pattern-card">
+        <span class="pattern-name">📐 Subject → Verb → Object (SVO)</span>
+        <span class="pattern-formula">[Subject] + [Verb] + [Object]</span>
+        <p style="margin-top:0.8rem;">📝 <em><span class="grammar-noun">Dogs</span> <span class="grammar-verb">eat</span> <span class="grammar-noun">bones</span>.</em></p>
+        <p>📝 <em><span class="grammar-pronoun">She</span> <span class="grammar-verb">reads</span> <span class="grammar-noun">books</span>.</em></p>
+        <p>📝 <em><span class="grammar-noun">The teacher</span> <span class="grammar-verb">explained</span> <span class="grammar-noun">the lesson</span>.</em></p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> English is an <strong>SVO language</strong> (Subject-Verb-Object). But not all languages are! Japanese is SOV (Subject-Object-Verb). In Japanese, "I pizza eat" would be correct! But in English, we always say "I eat pizza" (SVO).</p>
+      </div>
+
+      <!-- PATTERN 3: Subject-Verb-Complement -->
+      <h3>🔗 Pattern 3: Subject → Verb → Complement (SVC)</h3>
+      <p>Sometimes the verb is a "to be" verb (am, is, are, was, were) and the word after it <strong>describes</strong> or <strong>renames</strong> the subject. This is called a <strong>complement</strong>.</p>
+
+      <div class="pattern-card">
+        <span class="pattern-name">🔗 Subject → Verb → Complement (SVC)</span>
+        <span class="pattern-formula">[Subject] + [To Be Verb] + [Description/Name]</span>
+        <p style="margin-top:0.8rem;">📝 <em><span class="grammar-noun">She</span> <span class="grammar-verb">is</span> <span class="grammar-adjective">smart</span>.</em> (complement describes the subject)</p>
+        <p>📝 <em><span class="grammar-noun">He</span> <span class="grammar-verb">became</span> <span class="grammar-noun">a doctor</span>.</em> (complement renames the subject)</p>
+        <p>📝 <em><span class="grammar-noun">The flowers</span> <span class="grammar-verb">are</span> <span class="grammar-adjective">beautiful</span>.</em></p>
+      </div>
+
+      <!-- PATTERN 4: Subject-Verb-Indirect Object-Direct Object -->
+      <h3>🎁 Pattern 4: Giving Something to Someone (SVOO)</h3>
+      <p>Some verbs can have <strong>two objects</strong> — an <strong>indirect object</strong> (who receives) and a <strong>direct object</strong> (what is given).</p>
+
+      <div class="pattern-card">
+        <span class="pattern-name">🎁 Subject → Verb → Indirect Object → Direct Object (SVOO)</span>
+        <span class="pattern-formula">[Who] + [Verb] + [To whom?] + [What?]</span>
+        <p style="margin-top:0.8rem;">📝 <em><span class="grammar-noun">Mom</span> <span class="grammar-verb">gave</span> <span class="grammar-pronoun">me</span> <span class="grammar-noun">a gift</span>.</em></p>
+        <p>🔵 Subject = Mom → 🟢 Verb = gave → 🟡 Indirect Object = me (who received) → 🔴 Direct Object = a gift (what was given)</p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>More Examples:</strong></p>
+        <p>📝 <em><span class="grammar-noun">Dad</span> <span class="grammar-verb">read</span> <span class="grammar-pronoun">us</span> <span class="grammar-noun">a story</span>.</em></p>
+        <p>📝 <em><span class="grammar-noun">She</span> <span class="grammar-verb">sent</span> <span class="grammar-pronoun">her friend</span> <span class="grammar-noun">a letter</span>.</em></p>
+        <p>📝 <em><span class="grammar-noun">The teacher</span> <span class="grammar-verb">showed</span> <span class="grammar-noun">the class</span> <span class="grammar-noun">a video</span>.</em></p>
+      </div>
+
+      <!-- PATTERN 5: Synonyms and Antonyms -->
+      <h3>🔄 Pattern 5: Same Meaning vs. Opposite Meaning</h3>
+      <p>Words with similar meanings are called <strong>synonyms</strong>. Words with opposite meanings are called <strong>antonyms</strong>. Recognizing these patterns helps you understand new words!</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Word</th>
+          <th>🟢 Synonym (Same)</th>
+          <th>🔴 Antonym (Opposite)</th>
+        </tr>
+        <tr>
+          <td><span class="grammar-adjective">big</span></td>
+          <td><span class="grammar-adjective">large</span>, <span class="grammar-adjective">huge</span></td>
+          <td><span class="grammar-adjective">small</span>, <span class="grammar-adjective">tiny</span></td>
+        </tr>
+        <tr>
+          <td><span class="grammar-adjective">happy</span></td>
+          <td><span class="grammar-adjective">glad</span>, <span class="grammar-adjective">joyful</span></td>
+          <td><span class="grammar-adjective">sad</span>, <span class="grammar-adjective">unhappy</span></td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">run</span></td>
+          <td><span class="grammar-verb">sprint</span>, <span class="grammar-verb">dash</span></td>
+          <td><span class="grammar-verb">walk</span>, <span class="grammar-verb">stop</span></td>
+        </tr>
+        <tr>
+          <td><span class="grammar-noun">friend</span></td>
+          <td><span class="grammar-noun">pal</span>, <span class="grammar-noun">buddy</span></td>
+          <td><span class="grammar-noun">enemy</span>, <span class="grammar-noun">foe</span></td>
+        </tr>
+        <tr>
+          <td><span class="grammar-adverb">quickly</span></td>
+          <td><span class="grammar-adverb">fast</span>, <span class="grammar-adverb">swiftly</span></td>
+          <td><span class="grammar-adverb">slowly</span></td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <p><strong>Using Synonyms and Antonyms in Sentences:</strong></p>
+        <p>📝 <em>The <span class="grammar-adjective">big</span> elephant is <span class="grammar-adjective">large</span> and <span class="grammar-adjective">huge</span>! (synonyms — all mean the same thing)</em></p>
+        <p>📝 <em>I was <span class="grammar-adjective">happy</span> in the morning but <span class="grammar-adjective">sad</span> at night. (antonyms — opposite feelings)</em></p>
+        <p>📝 <em>A <span class="grammar-noun">friend</span> is a <span class="grammar-noun">pal</span> who is not your <span class="grammar-noun">enemy</span>. (synonym + antonym together!)</em></p>
+      </div>
+
+      <!-- PATTERN 6: Collocations -->
+      <h3>🤝 Pattern 6: Words That Love to Be Together (Collocations)</h3>
+      <p><strong>Collocations</strong> are words that <strong>naturally go together</strong> in English. Some words just love to be next to each other! Learning collocations makes you sound like a native speaker.</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Collocation</th>
+          <th>Meaning</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">make</span> + <span class="match-highlight">a decision</span></td>
+          <td>to decide something</td>
+          <td>I need to <span class="grammar-verb">make</span> <span class="grammar-noun">a decision</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">take</span> + <span class="match-highlight">a break</span></td>
+          <td>to rest for a while</td>
+          <td>Let's <span class="grammar-verb">take</span> <span class="grammar-noun">a break</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">do</span> + <span class="match-highlight">homework</span></td>
+          <td>to complete schoolwork</td>
+          <td>I <span class="grammar-verb">do</span> <span class="grammar-noun">my homework</span> every day.</td>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">heavy</span> + <span class="match-highlight">rain</span></td>
+          <td>a lot of rain</td>
+          <td>There was <span class="grammar-adjective">heavy</span> <span class="grammar-noun">rain</span> last night.</td>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">strong</span> + <span class="match-highlight">coffee</span></td>
+          <td>coffee with a lot of flavor</td>
+          <td>Dad drinks <span class="grammar-adjective">strong</span> <span class="grammar-noun">coffee</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="match-highlight">catch</span> + <span class="match-highlight">a cold</span></td>
+          <td>to become sick</td>
+          <td>I <span class="grammar-verb">caught</span> <span class="grammar-noun">a cold</span> from my friend.</td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> In English, we say "<span class="grammar-verb">make</span> <span class="grammar-noun">a mistake</span>" not "do a mistake." We say "<span class="grammar-verb">take</span> <span class="grammar-noun">a photo</span>" not "make a photo." These are <strong>collocations</strong> — you just have to learn which words go together!</p>
+      </div>
+
+      <!-- PATTERN 7: Word Families -->
+      <h3>🌳 Pattern 7: Word Families — One Root, Many Words</h3>
+      <p>Many English words come from the same <strong>root word</strong>. If you know the root, you can guess the meaning of many other words! This is called a <strong>word family</strong>.</p>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Root Word</th>
+          <th>Noun</th>
+          <th>Verb</th>
+          <th>Adjective</th>
+          <th>Adverb</th>
+        </tr>
+        <tr>
+          <td><strong>beauty</strong></td>
+          <td><span class="grammar-noun">beauty</span></td>
+          <td><span class="grammar-verb">beautify</span></td>
+          <td><span class="grammar-adjective">beautiful</span></td>
+          <td><span class="grammar-adverb">beautifully</span></td>
+        </tr>
+        <tr>
+          <td><strong>care</strong></td>
+          <td><span class="grammar-noun">care</span></td>
+          <td><span class="grammar-verb">care</span></td>
+          <td><span class="grammar-adjective">careful</span></td>
+          <td><span class="grammar-adverb">carefully</span></td>
+        </tr>
+        <tr>
+          <td><strong>happy</strong></td>
+          <td><span class="grammar-noun">happiness</span></td>
+          <td><span class="grammar-verb">happen</span> (different!)</td>
+          <td><span class="grammar-adjective">happy</span></td>
+          <td><span class="grammar-adverb">happily</span></td>
+        </tr>
+        <tr>
+          <td><strong>teach</strong></td>
+          <td><span class="grammar-noun">teacher</span></td>
+          <td><span class="grammar-verb">teach</span></td>
+          <td><span class="grammar-adjective">teachable</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>play</strong></td>
+          <td><span class="grammar-noun">player</span>, <span class="grammar-noun">playground</span></td>
+          <td><span class="grammar-verb">play</span></td>
+          <td><span class="grammar-adjective">playful</span></td>
+          <td><span class="grammar-adverb">playfully</span></td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <p><strong>See how one root creates many words!</strong></p>
+        <p>📝 <em>Root = <strong>care</strong></em></p>
+        <p>📝 <em>I <span class="grammar-verb">care</span> about my friends. (verb)</em></p>
+        <p>📝 <em>Please handle with <span class="grammar-noun">care</span>. (noun)</em></p>
+        <p>📝 <em>Be <span class="grammar-adjective">careful</span> when crossing the street. (adjective)</em></p>
+        <p>📝 <em>She walked <span class="grammar-adverb">carefully</span> on the ice. (adverb)</em></p>
+      </div>
+
+      <!-- PATTERN 8: Cause and Effect -->
+      <h3>⚡ Pattern 8: Cause & Effect — Why Things Happen</h3>
+      <p>In English, we often show <strong>why</strong> something happens (cause) and <strong>what</strong> happens (effect). This is a very common semantic pattern!</p>
+
+      <div class="pattern-card">
+        <span class="pattern-name">⚡ Cause → Effect</span>
+        <span class="pattern-formula">[Because/Reason] + [Result]</span>
+        <p style="margin-top:0.8rem;">📝 <em><span class="grammar-conjunction">Because</span> it rained, the ground is wet.</em> (cause = rain, effect = wet ground)</p>
+        <p>📝 <em>I studied hard, <span class="grammar-conjunction">so</span> I passed the test.</em> (cause = studied, effect = passed)</p>
+        <p>📝 <em><span class="grammar-conjunction">If</span> you eat too much, you will feel sick.</em> (cause = eat too much, effect = feel sick)</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> Words that show cause and effect are called <strong>signal words</strong>. They include: <em>because, so, therefore, since, as a result, if...then, due to, that's why</em>. When you see these words, you know a cause or effect is coming!</p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Semantic Patterns Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ In "The girl ate an apple," what is the <strong>agent</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) ate &nbsp;&nbsp; B) <strong>The girl</strong> &nbsp;&nbsp; C) an apple</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <strong>Agent</strong> = "The girl" (the doer). <strong>Patient</strong> = "an apple" (the receiver). <strong>Action</strong> = "ate."
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ What does <strong>SVO</strong> stand for?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) Subject → Verb → Object &nbsp;&nbsp; B) Subject → Object → Verb &nbsp;&nbsp; C) Sentence → Verb → Opinion</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> A — <strong>SVO</strong> = <strong>Subject → Verb → Object</strong>. It is the basic sentence pattern of English. For example: "Cats (S) eat (V) fish (O)."
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ Which word is a <strong>synonym</strong> of "happy"?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-adjective">sad</span> &nbsp;&nbsp; B) <span class="grammar-adjective">glad</span> &nbsp;&nbsp; C) <span class="grammar-adjective">angry</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <span class="grammar-adjective">glad</span> is a synonym (same meaning) of "happy". <span class="grammar-adjective">Sad</span> is an antonym (opposite meaning).
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ Which sentence shows a <strong>cause and effect</strong> pattern?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) I like apples and oranges. &nbsp;&nbsp; B) <span class="grammar-conjunction">Because</span> I forgot my umbrella, I got wet. &nbsp;&nbsp; C) The cat is fluffy.</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "<span class="grammar-conjunction">Because</span> I forgot my umbrella, I got wet." Cause = "forgot my umbrella", Effect = "I got wet". The signal word "because" tells us a cause is coming!
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

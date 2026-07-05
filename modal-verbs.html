@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Modal Verbs</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes canAnim {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-5deg); }
+      75% { transform: scale(1.1) rotate(5deg); }
+    }
+    .can-do { display: inline-block; animation: canAnim 1s ease-in-out infinite; }
+    @keyframes mustPulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(239, 83, 80, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(239, 83, 80, 0.8); }
+    }
+    .must-glow { display: inline-block; animation: mustPulse 1.5s ease-in-out infinite; border-radius: 10px; padding: 0 5px; }
+    .modal-card {
+      background: var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-left: 5px solid var(--primary);
+      transition: var(--transition);
+    }
+    .modal-card:hover { box-shadow: var(--shadow-sm); transform: translateX(3px); }
+    .modal-label { font-weight: 800; font-size: 1.3rem; color: var(--primary); display: block; margin-bottom: 0.3rem; }
+    .modal-meaning { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-container">
+      <img src="logo.png" alt="KidRead Logo" class="logo-img">
+      <h1 class="logo-text">Kid<span>Read</span></h1>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="nouns.html">Nouns</a></li>
+        <li><a href="verbs.html">Verbs</a></li>
+        <li><a href="adjectives.html">Adjectives</a></li>
+        <li><a href="modal-verbs.html" class="active">Modals</a></li>
+        <li><a href="information-flow.html">Flow</a></li>
+        <li><a href="semantic-patterns.html">Patterns</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+
+    <article class="article">
+      <div class="topic-icon">🔋</div>
+      <h2>Modal Verbs <span class="can-do">💪</span> — Helping Verbs with Superpowers!</h2>
+
+      <p>Modal verbs are <strong>special helper verbs</strong>. They come <strong>before</strong> another verb and change its meaning. They show if something is <strong>possible</strong>, <strong>necessary</strong>, <strong>allowed</strong>, or <strong>likely</strong>. Think of them as <strong>superpower words</strong> that give extra energy to the main verb!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> Modal verbs never change their form. You don't add "-s", "-ed", or "-ing" to them. For example: <em>He <span class="grammar-verb">can</span> swim</em> (NOT "he cans swim"). They always stay the same!</p>
+      </div>
+
+      <!-- CAN / COULD -->
+      <h3>💪 Can & Could — Ability & Permission</h3>
+
+      <div class="modal-card">
+        <span class="modal-label">Can</span>
+        <p class="modal-meaning">Used for: ability (I know how to do it) or permission (it is allowed)</p>
+        <p>📝 <em>I <span class="grammar-verb">can</span> ride a bike.</em> (ability — I know how!)</p>
+        <p>📝 <em><span class="grammar-verb">Can</span> I have some water?</em> (permission — am I allowed?)</p>
+        <p>📝 <em>A fish <span class="grammar-verb">can</span> swim, but it <span class="grammar-verb">cannot</span> climb a tree.</em></p>
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-label">Could</span>
+        <p class="modal-meaning">Used for: past ability or polite request (softer than "can")</p>
+        <p>📝 <em>When I was little, I <span class="grammar-verb">could</span> not tie my shoes.</em> (past ability)</p>
+        <p>📝 <em><span class="grammar-verb">Could</span> you please help me?</em> (polite request — nicer than "Can you help me?")</p>
+      </div>
+
+      <!-- MAY / MIGHT -->
+      <h3>🤔 May & Might — Possibility & Permission</h3>
+
+      <div class="modal-card">
+        <span class="modal-label">May</span>
+        <p class="modal-meaning">Used for: polite permission (formal) or something that is possible</p>
+        <p>📝 <em><span class="grammar-verb">May</span> I go to the bathroom?</em> (polite permission — very formal and polite)</p>
+        <p>📝 <em>It <span class="grammar-verb">may</span> rain later today.</em> (possibility — about 50% chance)</p>
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-label">Might</span>
+        <p class="modal-meaning">Used for: a smaller possibility (less sure than "may")</p>
+        <p>📝 <em>I <span class="grammar-verb">might</span> go to the party.</em> (possibility — I am not sure yet, maybe 30% chance)</p>
+        <p>📝 <em>She <span class="grammar-verb">might</span> be sleeping right now.</em> (guess — I am not sure)</p>
+      </div>
+
+      <!-- MUST / HAVE TO -->
+      <h3>🚦 Must & Have To — Necessity & Rules</h3>
+
+      <div class="modal-card">
+        <span class="modal-label must-glow">Must</span>
+        <p class="modal-meaning">Used for: something is very important or a strong rule (100% necessary!)</p>
+        <p>📝 <em>You <span class="grammar-verb">must</span> stop at a red light.</em> (rule — it is the law!)</p>
+        <p>📝 <em>I <span class="grammar-verb">must</span> finish my homework before playing.</em> (necessity — I have to do it)</p>
+        <p>📝 ❌ <em>You <span class="grammar-verb">must not</span> run in the hallway.</em> (prohibition — it is FORBIDDEN!)</p>
+      </div>
+
+      <!-- SHOULD / OUGHT TO -->
+      <h3>👍 Should & Ought To — Advice & Recommendation</h3>
+
+      <div class="modal-card">
+        <span class="modal-label">Should</span>
+        <p class="modal-meaning">Used for: giving advice or saying what is a good idea</p>
+        <p>📝 <em>You <span class="grammar-verb">should</span> eat your vegetables.</em> (advice — it is good for you)</p>
+        <p>📝 <em>We <span class="grammar-verb">should</span> be kind to others.</em> (recommendation — it is the right thing to do)</p>
+        <p>📝 <em>You <span class="grammar-verb">should not</span> watch TV too late.</em> (negative advice — not a good idea)</p>
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-label">Ought To</span>
+        <p class="modal-meaning">Used for: strong advice (similar to "should" but a bit stronger)</p>
+        <p>📝 <em>You <span class="grammar-verb">ought to</span> apologize to your friend.</em> (strong advice — it is the right thing)</p>
+        <p>📝 <em>We <span class="grammar-verb">ought to</span> help people in need.</em> (moral duty)</p>
+      </div>
+
+      <!-- WILL / WOULD / SHALL -->
+      <h3>🔮 Will, Would & Shall — Future & Choices</h3>
+
+      <div class="modal-card">
+        <span class="modal-label">Will</span>
+        <p class="modal-meaning">Used for: future actions, promises, and quick decisions</p>
+        <p>📝 <em>I <span class="grammar-verb">will</span> call you tomorrow.</em> (future action)</p>
+        <p>📝 <em>I <span class="grammar-verb">will</span> help you clean up!</em> (promise)</p>
+        <p>📝 <em>Don't worry, it <span class="grammar-verb">will</span> be okay.</em> (certainty about the future)</p>
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-label">Would</span>
+        <p class="modal-meaning">Used for: polite requests, imaginary situations, and past habits</p>
+        <p>📝 <em><span class="grammar-verb">Would</span> you like some tea?</em> (polite offer)</p>
+        <p>📝 <em>I <span class="grammar-verb">would</span> love to visit the moon!</em> (imaginary wish)</p>
+        <p>📝 <em>When I was little, I <span class="grammar-verb">would</span> play outside every day.</em> (past habit)</p>
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-label">Shall</span>
+        <p class="modal-meaning">Used for: offers and suggestions (mostly with "I" and "We")</p>
+        <p>📝 <em><span class="grammar-verb">Shall</span> we go to the park?</em> (suggestion — like "Let's go!")</p>
+        <p>📝 <em><span class="grammar-verb">Shall</span> I open the window?</em> (offer — asking if you want me to do it)</p>
+      </div>
+
+      <!-- QUICK REFERENCE TABLE -->
+      <h3>📊 Quick Reference — Modal Verb Meanings</h3>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Modal Verb</th>
+          <th>Main Meaning</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">can</span></td>
+          <td>Ability / Permission</td>
+          <td>I <span class="grammar-verb">can</span> draw a picture.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">could</span></td>
+          <td>Past ability / Polite request</td>
+          <td><span class="grammar-verb">Could</span> you pass the salt?</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">may</span></td>
+          <td>Polite permission / Possibility</td>
+          <td><span class="grammar-verb">May</span> I come in?</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">might</span></td>
+          <td>Small possibility</td>
+          <td>It <span class="grammar-verb">might</span> snow today.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">must</span></td>
+          <td>Necessity / Strong rule</td>
+          <td>You <span class="grammar-verb">must</span> wear a seatbelt.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">should</span></td>
+          <td>Advice / Good idea</td>
+          <td>You <span class="grammar-verb">should</span> read every day.</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">will</span></td>
+          <td>Future / Promise</td>
+          <td>I <span class="grammar-verb">will</span> be there!</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">would</span></td>
+          <td>Polite offer / Imaginary</td>
+          <td><span class="grammar-verb">Would</span> you like cake?</td>
+        </tr>
+        <tr>
+          <td><span class="grammar-verb">shall</span></td>
+          <td>Suggestion / Offer</td>
+          <td><span class="grammar-verb">Shall</span> we begin?</td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> Modal verbs are also called <strong>"helping verbs"</strong> because they always help another verb. They cannot stand alone! For example: <em>I <span class="grammar-verb">can</span> <strong>swim</strong></em>. The modal "can" helps the main verb "swim".</p>
+      </div>
+
+      <!-- Quiz Section -->
+      <section class="quiz-section">
+        <h3>🧠 Modal Verb Quiz!</h3>
+
+        <div class="quiz-card">
+          <p class="quiz-question">1️⃣ Which modal verb shows that something is <strong>necessary</strong> (a strong rule)?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-verb">can</span> &nbsp;&nbsp; B) <span class="grammar-verb">must</span> &nbsp;&nbsp; C) <span class="grammar-verb">might</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans1', this)">Show Answer 💡</button>
+          <div id="ans1" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — <span class="grammar-verb">must</span>. "You <span class="grammar-verb">must</span> brush your teeth before bed." It shows a strong rule or necessity!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">2️⃣ Fill in the blank with the correct modal: "I ____ swim when I was four years old." (past ability)</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-verb">can</span> &nbsp;&nbsp; B) <span class="grammar-verb">could</span> &nbsp;&nbsp; C) <span class="grammar-verb">will</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans2', this)">Show Answer 💡</button>
+          <div id="ans2" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — I <span class="grammar-verb">could</span> swim when I was four years old. "Could" is the past tense of "can" and shows past ability!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">3️⃣ You want to ask politely for a glass of water. Which sentence is most <strong>polite</strong>?</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) Give me water! &nbsp;&nbsp; B) <span class="grammar-verb">May</span> I have water? &nbsp;&nbsp; C) I want water.</p>
+          <button class="btn-answer" onclick="toggleAnswer('ans3', this)">Show Answer 💡</button>
+          <div id="ans3" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "<span class="grammar-verb">May</span> I have a glass of water?" (or "Could I...") is very polite. "Give me water!" is not polite at all!
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="quiz-question">4️⃣ Which modal shows <strong>negative advice</strong>? Complete: "You ____ eat so many sweets."</p>
+          <p style="padding-left:1.2rem; margin-bottom:0.5rem;">A) <span class="grammar-verb">must</span> &nbsp;&nbsp; B) <span class="grammar-verb">should not</span> &nbsp;&nbsp; C) <span class="grammar-verb">can</span></p>
+          <button class="btn-answer" onclick="toggleAnswer('ans4', this)">Show Answer 💡</button>
+          <div id="ans4" class="quiz-answer">
+            ✅ <strong>Answer:</strong> B — "You <span class="grammar-verb">should not</span> eat so many sweets." (or "ought not to"). <span class="grammar-verb">should</span> is used for giving advice, and <span class="grammar-verb">should not</span> gives negative advice!
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswer(id, btn) {
+      const answer = document.getElementById(id);
+      if (answer.classList.contains('show')) {
+        answer.classList.remove('show');
+        btn.textContent = 'Show Answer 💡';
+      } else {
+        answer.classList.add('show');
+        btn.textContent = 'Hide Answer 🙈';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p>
+  </footer>
+
+</body>
+</html>

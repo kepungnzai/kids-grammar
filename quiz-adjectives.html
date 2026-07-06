@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Adjective Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-header { text-align: center; margin-bottom: 2rem; }
+    .quiz-header h2 { font-size: 2rem; }
+    .quiz-header .q-icon { font-size: 3rem; }
+    .quiz-progress { text-align: center; margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-progress span { color: var(--primary); font-size: 1.2rem; }
+    .quiz-card { background: var(--bg-gray); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #43a047; transition: var(--transition); }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: #43a047; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(67, 160, 71, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: #43a047; }
+    .btn-answer { background: #43a047; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: #2e7d32; transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-adjectives.html" class="active">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="quiz-header">
+        <div class="q-icon">🎨</div>
+        <h2>Adjective <span style="color:#43a047;">Quiz</span> 🧠</h2>
+        <p style="color:var(--text-muted);">10 questions to test your adjective knowledge!</p>
+      </div>
+      <div class="quiz-progress">Question <span id="qNum">0</span> of 10</div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">1</span> Which word is an <strong>adjective</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="aq1" value="A"> A) quickly</label>
+          <label><input type="radio" name="aq1" value="B"> B) <em>beautiful</em></label>
+          <label><input type="radio" name="aq1" value="C"> C) run</label>
+          <label><input type="radio" name="aq1" value="D"> D) table</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa1', this)">Show Answer 💡</button>
+        <div id="aa1" class="quiz-answer">✅ <strong>Answer:</strong> B — "beautiful" describes a noun. Quickly = adverb, run = verb, table = noun. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Adjectives answer: What kind? How many? Which one?</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">2</span> Choose the correct <strong>comparative</strong>: "This puzzle is ____ than the last one."</p>
+        <div class="options">
+          <label><input type="radio" name="aq2" value="A"> A) <em>more difficult</em></label>
+          <label><input type="radio" name="aq2" value="B"> B) difficulter</label>
+          <label><input type="radio" name="aq2" value="C"> C) most difficult</label>
+          <label><input type="radio" name="aq2" value="D"> D) more difficulter</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa2', this)">Show Answer 💡</button>
+        <div id="aa2" class="quiz-answer">✅ <strong>Answer:</strong> A — "more difficult". For 3+ syllable adjectives, use "more" + adjective (not -er). <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 One syllable: tall→taller. Two syllables (-y): happy→happier. Three+ syllables: difficult→more difficult.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">3</span> Put in correct order: "a ____ ____ ____ ____ ball" (leather / red / small / old)</p>
+        <div class="options">
+          <label><input type="radio" name="aq3" value="A"> A) a red small old leather ball</label>
+          <label><input type="radio" name="aq3" value="B"> B) <em>a small old red leather ball</em></label>
+          <label><input type="radio" name="aq3" value="C"> C) a leather old small red ball</label>
+          <label><input type="radio" name="aq3" value="D"> D) a old small red leather ball</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa3', this)">Show Answer 💡</button>
+        <div id="aa3" class="quiz-answer">✅ <strong>Answer:</strong> B — OSASCOMP: Size (small) → Age (old) → Color (red) → Material (leather). <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 OSASCOMP: Opinion, Size, Age, Shape, Color, Origin, Material, Purpose.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">4</span> Which sentence has a <strong>predicate adjective</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="aq4" value="A"> A) The <em>happy</em> dog wagged its tail.</label>
+          <label><input type="radio" name="aq4" value="B"> B) The dog is <em>happy</em>.</label>
+          <label><input type="radio" name="aq4" value="C"> C) The dog ran fast.</label>
+          <label><input type="radio" name="aq4" value="D"> D) I see a <em>big</em> house.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa4', this)">Show Answer 💡</button>
+        <div id="aa4" class="quiz-answer">✅ <strong>Answer:</strong> B — "happy" comes after the linking verb "is" and describes the subject "dog". <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Attributive = before noun (happy dog). Predicate = after linking verb (dog is happy).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">5</span> Identify the <strong>demonstrative adjective</strong>: "____ cookies taste better than ____ ones."</p>
+        <div class="options">
+          <label><input type="radio" name="aq5" value="A"> A) This / those</label>
+          <label><input type="radio" name="aq5" value="B"> B) <em>These / those</em></label>
+          <label><input type="radio" name="aq5" value="C"> C) That / these</label>
+          <label><input type="radio" name="aq5" value="D"> D) Those / this</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa5', this)">Show Answer 💡</button>
+        <div id="aa5" class="quiz-answer">✅ <strong>Answer:</strong> B — "These" (plural near) and "those" (plural far). This/these = near, that/those = far. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 This (singular near), that (singular far), these (plural near), those (plural far).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">6</span> Which uses a <strong>possessive adjective</strong> correctly?</p>
+        <div class="options">
+          <label><input type="radio" name="aq6" value="A"> A) That book is my.</label>
+          <label><input type="radio" name="aq6" value="B"> B) <em>Her cat is very playful.</em></label>
+          <label><input type="radio" name="aq6" value="C"> C) This is hers pencil.</label>
+          <label><input type="radio" name="aq6" value="D"> D) Its a beautiful day.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa6', this)">Show Answer 💡</button>
+        <div id="aa6" class="quiz-answer">✅ <strong>Answer:</strong> B — "Her" is a possessive adjective before a noun. A: should be "mine". C: "her pencil". D: "It's". <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Possessive adjectives (my, your, his, her, its, our, their) come before nouns. Possessive pronouns (mine, yours, his, hers, its, ours, theirs) replace nouns.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">7</span> Choose the correct <strong>superlative</strong>: "Mount Everest is ____ mountain in the world."</p>
+        <div class="options">
+          <label><input type="radio" name="aq7" value="A"> A) <em>the highest</em></label>
+          <label><input type="radio" name="aq7" value="B"> B) the most high</label>
+          <label><input type="radio" name="aq7" value="C"> C) higher than</label>
+          <label><input type="radio" name="aq7" value="D"> D) more high</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa7', this)">Show Answer 💡</button>
+        <div id="aa7" class="quiz-answer">✅ <strong>Answer:</strong> A — "the highest". One-syllable = the + -est. Superlatives compare one thing against all others. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Superlative: the + -est (short words) OR the most + adjective (long words). Irregular: good→best, bad→worst.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">8</span> Which sentence contains a <strong>compound adjective</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="aq8" value="A"> A) She is a <em>well-known</em> author.</label>
+          <label><input type="radio" name="aq8" value="B"> B) She is a famous author.</label>
+          <label><input type="radio" name="aq8" value="C"> C) The author is well known.</label>
+          <label><input type="radio" name="aq8" value="D"> D) She writes well.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa8', this)">Show Answer 💡</button>
+        <div id="aa8" class="quiz-answer">✅ <strong>Answer:</strong> A — "well-known" is hyphenated before the noun. After a verb, no hyphen: "The author is well known." <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Compound adjectives before nouns are hyphenated: well-behaved, high-quality, five-year-old, English-speaking.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">9</span> Which uses a <strong>participial adjective</strong> correctly?</p>
+        <div class="options">
+          <label><input type="radio" name="aq9" value="A"> A) The movie was very bored.</label>
+          <label><input type="radio" name="aq9" value="B"> B) I felt boring during the lecture.</label>
+          <label><input type="radio" name="aq9" value="C"> C) <em>The boring movie made me feel bored.</em></label>
+          <label><input type="radio" name="aq9" value="D"> D) I am boring in this class.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa9', this)">Show Answer 💡</button>
+        <div id="aa9" class="quiz-answer">✅ <strong>Answer:</strong> C — -ing = cause (boring movie), -ed = feeling (felt bored). <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 -ing adjectives describe the cause (exciting game). -ed adjectives describe the feeling (excited children).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">10</span> Which is the correct order? "a ____ ____ ____ ____ car" (German / blue / beautiful / old)</p>
+        <div class="options">
+          <label><input type="radio" name="aq10" value="A"> A) a blue beautiful old German car</label>
+          <label><input type="radio" name="aq10" value="B"> B) a German old beautiful blue car</label>
+          <label><input type="radio" name="aq10" value="C"> C) <em>a beautiful old blue German car</em></label>
+          <label><input type="radio" name="aq10" value="D"> D) a old beautiful German blue car</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('aa10', this)">Show Answer 💡</button>
+        <div id="aa10" class="quiz-answer">✅ <strong>Answer:</strong> C — OSASCOMP: Opinion (beautiful) → Age (old) → Color (blue) → Origin (German). <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 OSASCOMP: Opinion, Size, Age, Shape, Color, Origin, Material, Purpose + noun.</div></div>
+      </div>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      document.getElementById('qNum').textContent = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

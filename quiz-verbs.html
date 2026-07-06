@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Verb Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-header { text-align: center; margin-bottom: 2rem; }
+    .quiz-header h2 { font-size: 2rem; }
+    .quiz-header .q-icon { font-size: 3rem; }
+    .quiz-progress { text-align: center; margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-progress span { color: var(--primary); font-size: 1.2rem; }
+    .quiz-card { background: var(--bg-gray); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #e91e63; transition: var(--transition); }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: #e91e63; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(233, 30, 99, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: #e91e63; }
+    .btn-answer { background: #e91e63; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: #c2185b; transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-verbs.html" class="active">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="quiz-header">
+        <div class="q-icon">🏃</div>
+        <h2>Verb <span style="color:#e91e63;">Quiz</span> 🧠</h2>
+        <p style="color:var(--text-muted);">10 questions to test your verb knowledge!</p>
+      </div>
+      <div class="quiz-progress">Question <span id="qNum">0</span> of 10</div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">1</span> Which word is a <strong>verb</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="vq1" value="A"> A) beautiful</label>
+          <label><input type="radio" name="vq1" value="B"> B) <em>explore</em></label>
+          <label><input type="radio" name="vq1" value="C"> C) mountain</label>
+          <label><input type="radio" name="vq1" value="D"> D) slowly</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va1', this)">Show Answer 💡</button>
+        <div id="va1" class="quiz-answer">✅ <strong>Answer:</strong> B — "explore" is an action word (verb). Beautiful = adjective, mountain = noun, slowly = adverb. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Verbs show action or state of being. Ask: "What is someone doing?"</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">2</span> Identify the <strong>linking verb</strong>: "The soup <em>tastes</em> delicious."</p>
+        <div class="options">
+          <label><input type="radio" name="vq2" value="A"> A) The</label>
+          <label><input type="radio" name="vq2" value="B"> B) soup</label>
+          <label><input type="radio" name="vq2" value="C"> C) <em>tastes</em></label>
+          <label><input type="radio" name="vq2" value="D"> D) delicious</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va2', this)">Show Answer 💡</button>
+        <div id="va2" class="quiz-answer">✅ <strong>Answer:</strong> C — "tastes" is a linking verb connecting "soup" to "delicious". Other linking verbs: feel, look, seem, become, appear, sound. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Linking verbs don't show action — they connect the subject to a description.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">3</span> Fill in: "She ____ to school every day."</p>
+        <div class="options">
+          <label><input type="radio" name="vq3" value="A"> A) walk</label>
+          <label><input type="radio" name="vq3" value="B"> B) <em>walks</em></label>
+          <label><input type="radio" name="vq3" value="C"> C) walked</label>
+          <label><input type="radio" name="vq3" value="D"> D) walking</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va3', this)">Show Answer 💡</button>
+        <div id="va3" class="quiz-answer">✅ <strong>Answer:</strong> B — "walks" (present tense, third person singular: he/she/it + verb + s). <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Subject-verb agreement: I walk, you walk, he/she/it walks, we walk, they walk.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">4</span> What is the past tense of <strong>"swim"</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="vq4" value="A"> A) swimmed</label>
+          <label><input type="radio" name="vq4" value="B"> B) <em>swam</em></label>
+          <label><input type="radio" name="vq4" value="C"> C) swum</label>
+          <label><input type="radio" name="vq4" value="D"> D) swimming</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va4', this)">Show Answer 💡</button>
+        <div id="va4" class="quiz-answer">✅ <strong>Answer:</strong> B — "swam" is the past tense. "Swum" is the past participle (I have swum). <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Irregular verb pattern: swim → swam → swum. Same pattern: sing → sang → sung, ring → rang → rung.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">5</span> Which sentence uses <strong>present perfect</strong> correctly?</p>
+        <div class="options">
+          <label><input type="radio" name="vq5" value="A"> A) I have went to the store.</label>
+          <label><input type="radio" name="vq5" value="B"> B) She <em>has visited</em> three countries.</label>
+          <label><input type="radio" name="vq5" value="C"> C) They have eat lunch.</label>
+          <label><input type="radio" name="vq5" value="D"> D) He has runned fast.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va5', this)">Show Answer 💡</button>
+        <div id="va5" class="quiz-answer">✅ <strong>Answer:</strong> B — "has visited" = has/have + past participle. A should be "have gone", C "have eaten", D "has run". <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Present perfect = has/have + past participle. Used for experiences, unfinished time, or past with present results.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">6</span> Is the verb <strong>transitive or intransitive</strong>? "The baby <em>slept</em> peacefully."</p>
+        <div class="options">
+          <label><input type="radio" name="vq6" value="A"> A) Transitive — it has an object</label>
+          <label><input type="radio" name="vq6" value="B"> B) <em>Intransitive</em> — no direct object</label>
+          <label><input type="radio" name="vq6" value="C"> C) Transitive — "peacefully" is the object</label>
+          <label><input type="radio" name="vq6" value="D"> D) Intransitive — "baby" is the object</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va6', this)">Show Answer 💡</button>
+        <div id="va6" class="quiz-answer">✅ <strong>Answer:</strong> B — "slept" is intransitive (no direct object). You cannot "sleep something". <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Transitive = needs an object (throw the ball). Intransitive = no object needed (sleep, arrive, laugh).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">7</span> Which modal verb expresses <strong>obligation</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="vq7" value="A"> A) can</label>
+          <label><input type="radio" name="vq7" value="B"> B) might</label>
+          <label><input type="radio" name="vq7" value="C"> C) <em>must</em></label>
+          <label><input type="radio" name="vq7" value="D"> D) would</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va7', this)">Show Answer 💡</button>
+        <div id="va7" class="quiz-answer">✅ <strong>Answer:</strong> C — "must" shows strong obligation (it is required). Can = ability, might = possibility, would = conditional. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Modal verbs: can (ability), could (past ability), may (permission), might (possibility), must (obligation), should (advice), will (future).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">8</span> Identify the tense: "By next year, I will have been studying for 5 years."</p>
+        <div class="options">
+          <label><input type="radio" name="vq8" value="A"> A) Future continuous</label>
+          <label><input type="radio" name="vq8" value="B"> B) Future perfect</label>
+          <label><input type="radio" name="vq8" value="C"> C) <em>Future perfect continuous</em></label>
+          <label><input type="radio" name="vq8" value="D"> D) Present perfect continuous</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va8', this)">Show Answer 💡</button>
+        <div id="va8" class="quiz-answer">✅ <strong>Answer:</strong> C — Future perfect continuous = will + have + been + -ing. It shows an action continuing up to a future point. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 "By next year" = future time marker. "For 5 years" = duration. Together they signal future perfect continuous.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">9</span> Which sentence contains a <strong>phrasal verb</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="vq9" value="A"> A) She <em>looked up</em> the word.</label>
+          <label><input type="radio" name="vq9" value="B"> B) She looked at the painting.</label>
+          <label><input type="radio" name="vq9" value="C"> C) She looked happy.</label>
+          <label><input type="radio" name="vq9" value="D"> D) She looked through the window.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va9', this)">Show Answer 💡</button>
+        <div id="va9" class="quiz-answer">✅ <strong>Answer:</strong> A — "looked up" is a phrasal verb (verb + particle with a new meaning = search for information). <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Phrasal verbs: give up (quit), turn off (stop), put on (wear), take off (remove), run out (finish).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">10</span> Choose correct verb: "Neither the teacher nor the students ____ about the test."</p>
+        <div class="options">
+          <label><input type="radio" name="vq10" value="A"> A) knows</label>
+          <label><input type="radio" name="vq10" value="B"> B) <em>know</em></label>
+          <label><input type="radio" name="vq10" value="C"> C) is knowing</label>
+          <label><input type="radio" name="vq10" value="D"> D) has known</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('va10', this)">Show Answer 💡</button>
+        <div id="va10" class="quiz-answer">✅ <strong>Answer:</strong> B — "know". The verb agrees with the noun closest to it (students = plural). Proximity rule! <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 With "neither...nor" / "either...or", the verb matches the noun nearest to it.</div></div>
+      </div>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      document.getElementById('qNum').textContent = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

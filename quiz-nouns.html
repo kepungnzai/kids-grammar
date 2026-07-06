@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Noun Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-header { text-align: center; margin-bottom: 2rem; }
+    .quiz-header h2 { font-size: 2rem; }
+    .quiz-header .q-icon { font-size: 3rem; }
+    .quiz-progress { text-align: center; margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-progress span { color: var(--primary); font-size: 1.2rem; }
+    .quiz-card { background: var(--bg-gray); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #1e88e5; transition: var(--transition); }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: #1e88e5; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(30, 136, 229, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: #1e88e5; }
+    .btn-answer { background: #1e88e5; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: #1565c0; transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-nouns.html" class="active">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="quiz-header">
+        <div class="q-icon">🏷️</div>
+        <h2>Noun <span style="color:#1e88e5;">Quiz</span> 🧠</h2>
+        <p style="color:var(--text-muted);">10 questions to test your noun knowledge!</p>
+      </div>
+      <div class="quiz-progress">Question <span id="qNum">0</span> of 10</div>
+
+      <!-- Q1 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">1</span> Which word is a <strong>proper noun</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq1" value="A"> A) city</label>
+          <label><input type="radio" name="nq1" value="B"> B) <em>London</em></label>
+          <label><input type="radio" name="nq1" value="C"> C) dog</label>
+          <label><input type="radio" name="nq1" value="D"> D) table</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na1', this)">Show Answer 💡</button>
+        <div id="na1" class="quiz-answer">✅ <strong>Answer:</strong> B — <em>London</em> is a proper noun (specific place name). Proper nouns always start with a capital letter! <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Common nouns = general (city, dog). Proper nouns = specific (London, Buddy).</div></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">2</span> Identify the <strong>abstract noun</strong>: "Her <em>kindness</em> brought everyone so much <em>joy</em>."</p>
+        <div class="options">
+          <label><input type="radio" name="nq2" value="A"> A) kindness</label>
+          <label><input type="radio" name="nq2" value="B"> B) joy</label>
+          <label><input type="radio" name="nq2" value="C"> C) everyone</label>
+          <label><input type="radio" name="nq2" value="D"> D) Both A and B are abstract nouns</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na2', this)">Show Answer 💡</button>
+        <div id="na2" class="quiz-answer">✅ <strong>Answer:</strong> D — Both "kindness" and "joy" are abstract nouns (feelings you cannot touch). <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Abstract nouns name ideas, feelings, or qualities you cannot see or touch.</div></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">3</span> What is the plural of <strong>"child"</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq3" value="A"> A) childs</label>
+          <label><input type="radio" name="nq3" value="B"> B) childes</label>
+          <label><input type="radio" name="nq3" value="C"> C) children</label>
+          <label><input type="radio" name="nq3" value="D"> D) childrens</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na3', this)">Show Answer 💡</button>
+        <div id="na3" class="quiz-answer">✅ <strong>Answer:</strong> C — "children" is an irregular plural. It does NOT follow the normal "-s" rule! <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Irregular plurals: child→children, man→men, woman→women, mouse→mice, foot→feet, tooth→teeth.</div></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">4</span> Which sentence uses a <strong>collective noun</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq4" value="A"> A) The <em>team</em> won the match.</label>
+          <label><input type="radio" name="nq4" value="B"> B) The <em>girl</em> is reading.</label>
+          <label><input type="radio" name="nq4" value="C"> C) I have a <em>book</em>.</label>
+          <label><input type="radio" name="nq4" value="D"> D) The <em>car</em> is red.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na4', this)">Show Answer 💡</button>
+        <div id="na4" class="quiz-answer">✅ <strong>Answer:</strong> A — "team" is a collective noun (a group of people acting as one). Other collective nouns: flock, crowd, family, class, audience. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Collective nouns name a group of people, animals, or things as a single unit.</div></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">5</span> Find the <strong>compound noun</strong>: "I put my <em>toothbrush</em> in the <em>bathroom</em>."</p>
+        <div class="options">
+          <label><input type="radio" name="nq5" value="A"> A) toothbrush</label>
+          <label><input type="radio" name="nq5" value="B"> B) bathroom</label>
+          <label><input type="radio" name="nq5" value="C"> C) Both are compound nouns</label>
+          <label><input type="radio" name="nq5" value="D"> D) Neither is a compound noun</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na5', this)">Show Answer 💡</button>
+        <div id="na5" class="quiz-answer">✅ <strong>Answer:</strong> C — Both "toothbrush" (tooth + brush) and "bathroom" (bath + room) are compound nouns. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Compound nouns = two+ words working as one noun. Can be one word (toothbrush), separate (swimming pool), or hyphenated (mother-in-law).</div></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">6</span> Which is <strong>uncountable</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq6" value="A"> A) apple</label>
+          <label><input type="radio" name="nq6" value="B"> B) water</label>
+          <label><input type="radio" name="nq6" value="C"> C) pencil</label>
+          <label><input type="radio" name="nq6" value="D"> D) chair</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na6', this)">Show Answer 💡</button>
+        <div id="na6" class="quiz-answer">✅ <strong>Answer:</strong> B — "water" is uncountable. You cannot say "one water, two waters". You say "some water" or "a glass of water". <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Uncountable nouns: water, milk, rice, air, music, information, homework, furniture.</div></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">7</span> What is the function of <strong>"the old wooden bridge"</strong>? "<em>The old wooden bridge</em> collapsed."</p>
+        <div class="options">
+          <label><input type="radio" name="nq7" value="A"> A) Direct object</label>
+          <label><input type="radio" name="nq7" value="B"> B) Subject</label>
+          <label><input type="radio" name="nq7" value="C"> C) Indirect object</label>
+          <label><input type="radio" name="nq7" value="D"> D) Object of preposition</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na7', this)">Show Answer 💡</button>
+        <div id="na7" class="quiz-answer">✅ <strong>Answer:</strong> B — It is the <strong>subject</strong>. Ask: "What collapsed?" → The old wooden bridge. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 The subject performs the action or is being talked about. A noun phrase = noun + its modifiers.</div></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">8</span> Which sentence has a noun as a <strong>direct object</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq8" value="A"> A) The <em>teacher</em> smiled.</label>
+          <label><input type="radio" name="nq8" value="B"> B) The teacher gave <em>a prize</em> to the winner.</label>
+          <label><input type="radio" name="nq8" value="C"> C) The <em>winner</em> smiled.</label>
+          <label><input type="radio" name="nq8" value="D"> D) The <em>prize</em> was shiny.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na8', this)">Show Answer 💡</button>
+        <div id="na8" class="quiz-answer">✅ <strong>Answer:</strong> B — "a prize" is the direct object (receives the action "gave"). <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Direct object = what? Indirect object = to whom? Pattern: S + V + IO + DO.</div></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">9</span> Which is a <strong>countable noun</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="nq9" value="A"> A) milk</label>
+          <label><input type="radio" name="nq9" value="B"> B) rice</label>
+          <label><input type="radio" name="nq9" value="C"> C) cookie</label>
+          <label><input type="radio" name="nq9" value="D"> D) air</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na9', this)">Show Answer 💡</button>
+        <div id="na9" class="quiz-answer">✅ <strong>Answer:</strong> C — "cookie" is countable (one cookie, two cookies). Milk, rice, and air are uncountable. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Countable nouns have singular and plural forms. Uncountable nouns use "some", "much", "a little".</div></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">10</span> Choose the correct sentence: "Neither the teacher nor the students ____ about the test."</p>
+        <div class="options">
+          <label><input type="radio" name="nq10" value="A"> A) knows</label>
+          <label><input type="radio" name="nq10" value="B"> B) know</label>
+          <label><input type="radio" name="nq10" value="C"> C) is knowing</label>
+          <label><input type="radio" name="nq10" value="D"> D) has known</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('na10', this)">Show Answer 💡</button>
+        <div id="na10" class="quiz-answer">✅ <strong>Answer:</strong> B — "know". With "neither...nor", the verb agrees with the noun closest to it (students = plural). <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Proximity rule: verb agrees with the noun nearest to it in "either...or" and "neither...nor".</div></div>
+      </div>
+
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      const checked = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+      document.getElementById('qNum').textContent = checked;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

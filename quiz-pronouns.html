@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Pronoun Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-header { text-align: center; margin-bottom: 2rem; }
+    .quiz-header h2 { font-size: 2rem; }
+    .quiz-header .q-icon { font-size: 3rem; }
+    .quiz-progress { text-align: center; margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-progress span { color: var(--primary); font-size: 1.2rem; }
+    .quiz-card { background: var(--bg-gray); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #fb8c00; transition: var(--transition); }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: #fb8c00; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(251, 140, 0, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: #fb8c00; }
+    .btn-answer { background: #fb8c00; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: #e65100; transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-pronouns.html" class="active">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="quiz-header">
+        <div class="q-icon">👤</div>
+        <h2>Pronoun <span style="color:#fb8c00;">Quiz</span> 🧠</h2>
+        <p style="color:var(--text-muted);">10 questions to test your pronoun knowledge!</p>
+      </div>
+      <div class="quiz-progress">Question <span id="qNum">0</span> of 10</div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">1</span> Which word is a <strong>pronoun</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="pq1" value="A"> A) table</label>
+          <label><input type="radio" name="pq1" value="B"> B) <em>she</em></label>
+          <label><input type="radio" name="pq1" value="C"> C) beautiful</label>
+          <label><input type="radio" name="pq1" value="D"> D) run</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa1', this)">Show Answer 💡</button>
+        <div id="pa1" class="quiz-answer">✅ <strong>Answer:</strong> B — "she" replaces the name of a girl/woman. Table = noun, beautiful = adjective, run = verb. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Pronouns replace nouns: I, you, he, she, it, we, they (subject); me, you, him, her, it, us, them (object).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">2</span> Choose the correct pronoun: "My sister and ____ went to the park."</p>
+        <div class="options">
+          <label><input type="radio" name="pq2" value="A"> A) me</label>
+          <label><input type="radio" name="pq2" value="B"> B) <em>I</em></label>
+          <label><input type="radio" name="pq2" value="C"> C) myself</label>
+          <label><input type="radio" name="pq2" value="D"> D) mine</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa2', this)">Show Answer 💡</button>
+        <div id="pa2" class="quiz-answer">✅ <strong>Answer:</strong> B — "I" is a subject pronoun. Trick: remove "my sister and" → "I went" (not "me went"). <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Subject pronouns (I, you, he, she, it, we, they) do the action. Object pronouns (me, you, him, her, it, us, them) receive the action.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">3</span> Which sentence uses a <strong>reflexive pronoun</strong> correctly?</p>
+        <div class="options">
+          <label><input type="radio" name="pq3" value="A"> A) <em>I made the cake myself.</em></label>
+          <label><input type="radio" name="pq3" value="B"> B) Me myself made the cake.</label>
+          <label><input type="radio" name="pq3" value="C"> C) Myself made the cake.</label>
+          <label><input type="radio" name="pq3" value="D"> D) I made myself the cake.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa3', this)">Show Answer 💡</button>
+        <div id="pa3" class="quiz-answer">✅ <strong>Answer:</strong> A — "myself" emphasises that I did it alone. Reflexive pronouns cannot replace subject pronouns. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Reflexive pronouns: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. Used when subject = object, or for emphasis.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">4</span> Choose the correct <strong>relative pronoun</strong>: "The woman ____ lives next door is a doctor."</p>
+        <div class="options">
+          <label><input type="radio" name="pq4" value="A"> A) which</label>
+          <label><input type="radio" name="pq4" value="B"> B) <em>who</em></label>
+          <label><input type="radio" name="pq4" value="C"> C) whom</label>
+          <label><input type="radio" name="pq4" value="D"> D) whose</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa4', this)">Show Answer 💡</button>
+        <div id="pa4" class="quiz-answer">✅ <strong>Answer:</strong> B — "who" for people as subjects. "Which" for things. "Whom" for people as objects. "Whose" for possession. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Who (subject): "the man who called". Whom (object): "the man whom you called". Whose (possession): "the woman whose car was stolen".</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">5</span> Identify the <strong>indefinite pronoun</strong>: "____ has taken my pencil!"</p>
+        <div class="options">
+          <label><input type="radio" name="pq5" value="A"> A) <em>Someone</em></label>
+          <label><input type="radio" name="pq5" value="B"> B) She</label>
+          <label><input type="radio" name="pq5" value="C"> C) That</label>
+          <label><input type="radio" name="pq5" value="D"> D) Which</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa5', this)">Show Answer 💡</button>
+        <div id="pa5" class="quiz-answer">✅ <strong>Answer:</strong> A — "Someone" is an indefinite pronoun (refers to an unknown person). Indefinite pronouns: someone, anyone, everyone, no one, something, anything, everything, nothing. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Indefinite pronouns refer to non-specific people or things. They are always singular.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">6</span> Which sentence has a <strong>pronoun-antecedent agreement</strong> issue?</p>
+        <div class="options">
+          <label><input type="radio" name="pq6" value="A"> A) Each girl finished <em>her</em> homework.</label>
+          <label><input type="radio" name="pq6" value="B"> B) The team celebrated <em>its</em> victory.</label>
+          <label><input type="radio" name="pq6" value="C"> C) <em>Every student must bring their own lunch. (traditional view)</em></label>
+          <label><input type="radio" name="pq6" value="D"> D) Everyone should do <em>their</em> best.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa6', this)">Show Answer 💡</button>
+        <div id="pa6" class="quiz-answer">✅ <strong>Answer:</strong> C — Traditionally, "every student" is singular, so "his or her" was preferred. However, "their" as singular they is now widely accepted. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Pronoun-antecedent agreement: a pronoun must agree with its antecedent in number and gender. "Everyone", "someone", "each" are grammatically singular.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">7</span> Choose the correct <strong>possessive pronoun</strong>: "This backpack is not ____. It must be ____."</p>
+        <div class="options">
+          <label><input type="radio" name="pq7" value="A"> A) my / your</label>
+          <label><input type="radio" name="pq7" value="B"> B) <em>mine / yours</em></label>
+          <label><input type="radio" name="pq7" value="C"> C) me / you</label>
+          <label><input type="radio" name="pq7" value="D"> D) myself / yourself</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa7', this)">Show Answer 💡</button>
+        <div id="pa7" class="quiz-answer">✅ <strong>Answer:</strong> B — "mine" and "yours" are possessive pronouns (replace a noun). "This is my book" vs "This book is mine". <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Possessive adjective + noun: my book, your car. Possessive pronoun (no noun): mine, yours, his, hers, ours, theirs.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">8</span> Which sentence uses a pronoun <strong>ambiguously</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="pq8" value="A"> A) Tom told his brother that <em>he</em> won the race.</label>
+          <label><input type="radio" name="pq8" value="B"> B) After the cat caught the mouse, <em>it</em> ran away.</label>
+          <label><input type="radio" name="pq8" value="C"> C) <em>Both A and B are ambiguous</em></label>
+          <label><input type="radio" name="pq8" value="D"> D) Neither is ambiguous</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa8', this)">Show Answer 💡</button>
+        <div id="pa8" class="quiz-answer">✅ <strong>Answer:</strong> C — Both are unclear. In A: who won? In B: who ran away — cat or mouse? Always make pronoun reference clear! <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Fix by repeating the noun: "Tom told his brother, 'I won the race.'" or "After catching the mouse, the cat ran away."</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">9</span> Choose the correct <strong>interrogative pronoun</strong>: "____ is the capital of Australia?"</p>
+        <div class="options">
+          <label><input type="radio" name="pq9" value="A"> A) Who</label>
+          <label><input type="radio" name="pq9" value="B"> B) Whom</label>
+          <label><input type="radio" name="pq9" value="C"> C) <em>What</em></label>
+          <label><input type="radio" name="pq9" value="D"> D) Which</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa9', this)">Show Answer 💡</button>
+        <div id="pa9" class="quiz-answer">✅ <strong>Answer:</strong> C — "What" asks about things/information. "Who" = people. "Which" = choice from known options. "Whom" = people as objects. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Interrogative pronouns: who (person subject), whom (person object), whose (possession), which (choice), what (thing/info).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">10</span> What pronoun can replace <strong>"the children"</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="pq10" value="A"> A) It</label>
+          <label><input type="radio" name="pq10" value="B"> B) He</label>
+          <label><input type="radio" name="pq10" value="C"> C) <em>They</em></label>
+          <label><input type="radio" name="pq10" value="D"> D) She</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('pa10', this)">Show Answer 💡</button>
+        <div id="pa10" class="quiz-answer">✅ <strong>Answer:</strong> C — "They" replaces plural nouns (more than one child). "It" = singular thing, "He/She" = singular person. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Singular: I, you, he, she, it. Plural: we, you, they. "The children are playing. They are having fun."</div></div>
+      </div>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      document.getElementById('qNum').textContent = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Adverb Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-header { text-align: center; margin-bottom: 2rem; }
+    .quiz-header h2 { font-size: 2rem; }
+    .quiz-header .q-icon { font-size: 3rem; }
+    .quiz-progress { text-align: center; margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-progress span { color: var(--primary); font-size: 1.2rem; }
+    .quiz-card { background: var(--bg-gray); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #8e24aa; transition: var(--transition); }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: #8e24aa; color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(142, 36, 170, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: #8e24aa; }
+    .btn-answer { background: #8e24aa; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: #6a1b9a; transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-adverbs.html" class="active">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="quiz-header">
+        <div class="q-icon">⚡</div>
+        <h2>Adverb <span style="color:#8e24aa;">Quiz</span> 🧠</h2>
+        <p style="color:var(--text-muted);">10 questions to test your adverb knowledge!</p>
+      </div>
+      <div class="quiz-progress">Question <span id="qNum">0</span> of 10</div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">1</span> Which word is an <strong>adverb</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="adq1" value="A"> A) gentle</label>
+          <label><input type="radio" name="adq1" value="B"> B) <em>gently</em></label>
+          <label><input type="radio" name="adq1" value="C"> C) gentleness</label>
+          <label><input type="radio" name="adq1" value="D"> D) gentlely</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada1', this)">Show Answer 💡</button>
+        <div id="ada1" class="quiz-answer">✅ <strong>Answer:</strong> B — "gently" is an adverb (describes how an action is done). Gentle = adjective, gentleness = noun. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Many adverbs end in -ly. They describe verbs: "She spoke <em>gently</em>."</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">2</span> Identify the <strong>type of adverb</strong>: "She <em>almost</em> finished the puzzle."</p>
+        <div class="options">
+          <label><input type="radio" name="adq2" value="A"> A) Adverb of manner</label>
+          <label><input type="radio" name="adq2" value="B"> B) Adverb of frequency</label>
+          <label><input type="radio" name="adq2" value="C"> C) <em>Adverb of degree</em></label>
+          <label><input type="radio" name="adq2" value="D"> D) Adverb of time</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada2', this)">Show Answer 💡</button>
+        <div id="ada2" class="quiz-answer">✅ <strong>Answer:</strong> C — "almost" is an adverb of degree (tells us <em>to what extent</em>). Other degree adverbs: very, quite, too, enough, hardly, extremely. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Adverbs of degree answer "How much?" or "To what extent?" Examples: very hot, too fast, quite interesting.</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">3</span> Choose the correct <strong>comparative adverb</strong>: "She sings ____ than her sister."</p>
+        <div class="options">
+          <label><input type="radio" name="adq3" value="A"> A) <em>more beautifully</em></label>
+          <label><input type="radio" name="adq3" value="B"> B) beautifuller</label>
+          <label><input type="radio" name="adq3" value="C"> C) most beautifully</label>
+          <label><input type="radio" name="adq3" value="D"> D) beautifuler</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada3', this)">Show Answer 💡</button>
+        <div id="ada3" class="quiz-answer">✅ <strong>Answer:</strong> A — "more beautifully". For -ly adverbs, use "more" + adverb. One-syllable: fast→faster. Irregular: well→better, badly→worse. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Comparative adverbs compare two actions. Superlative: "most beautifully" (3+). "She runs faster than me."</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">4</span> Where should <strong>"often"</strong> go? "She ____ visits ____ her ____ grandmother ____."</p>
+        <div class="options">
+          <label><input type="radio" name="adq4" value="A"> A) She often visits her grandmother.</label>
+          <label><input type="radio" name="adq4" value="B"> B) She visits her grandmother often.</label>
+          <label><input type="radio" name="adq4" value="C"> C) <em>Both A and C are correct</em></label>
+          <label><input type="radio" name="adq4" value="D"> D) She visits often her grandmother.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada4', this)">Show Answer 💡</button>
+        <div id="ada4" class="quiz-answer">✅ <strong>Answer:</strong> C — Adverbs of frequency go before the main verb (A) or at the end (C). After "to be": "She is often late." <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Placement: before main verb ("I always eat"), after "be" ("I am always happy"), or end ("I eat breakfast always").</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">5</span> Which sentence uses an adverb to modify <strong>another adverb</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="adq5" value="A"> A) <em>She ran very quickly.</em></label>
+          <label><input type="radio" name="adq5" value="B"> B) She is a very quick runner.</label>
+          <label><input type="radio" name="adq5" value="C"> C) She ran quickly.</label>
+          <label><input type="radio" name="adq5" value="D"> D) She is quick.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada5', this)">Show Answer 💡</button>
+        <div id="ada5" class="quiz-answer">✅ <strong>Answer:</strong> A — "very" modifies the adverb "quickly". In B: "very" modifies adjective "quick". In C: one adverb. In D: "quick" is adjective. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Adverbs can modify verbs (run quickly), adjectives (very hot), or other adverbs (quite clearly).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">6</span> Identify the <strong>adverb of place</strong>: "Please come <em>inside</em>; it's raining <em>outside</em>."</p>
+        <div class="options">
+          <label><input type="radio" name="adq6" value="A"> A) Please</label>
+          <label><input type="radio" name="adq6" value="B"> B) inside</label>
+          <label><input type="radio" name="adq6" value="C"> C) outside</label>
+          <label><input type="radio" name="adq6" value="D"> D) <em>Both B and C are adverbs of place</em></label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada6', this)">Show Answer 💡</button>
+        <div id="ada6" class="quiz-answer">✅ <strong>Answer:</strong> D — Both "inside" and "outside" tell us <em>where</em>. Other place adverbs: here, there, everywhere, nowhere, upstairs, downstairs, away. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Adverbs of place answer "Where?" Examples: "Come here." "The cat is hiding underneath." "Let's go outside."</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">7</span> Which sentence uses <strong>"hard"</strong> as an adverb?</p>
+        <div class="options">
+          <label><input type="radio" name="adq7" value="A"> A) The bed is very hard.</label>
+          <label><input type="radio" name="adq7" value="B"> B) <em>She works hard every day.</em></label>
+          <label><input type="radio" name="adq7" value="C"> C) This is a hard problem.</label>
+          <label><input type="radio" name="adq7" value="D"> D) The hard rock cannot be broken.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada7', this)">Show Answer 💡</button>
+        <div id="ada7" class="quiz-answer">✅ <strong>Answer:</strong> B — "hard" describes <em>how</em> she works (adverb). In A, C, D: "hard" is an adjective. Flat adverbs = same form as adjective: fast, hard, early, late, daily, straight. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Flat adverbs: "He runs fast" (adverb) vs "a fast car" (adjective). "She arrived early" (adverb) vs "an early bird" (adjective).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">8</span> Choose the correct adverb: "Of all the students, she completed the test ____."</p>
+        <div class="options">
+          <label><input type="radio" name="adq8" value="A"> A) <em>the most quickly</em></label>
+          <label><input type="radio" name="adq8" value="B"> B) more quickly</label>
+          <label><input type="radio" name="adq8" value="C"> C) quickliest</label>
+          <label><input type="radio" name="adq8" value="D"> D) most quick</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada8', this)">Show Answer 💡</button>
+        <div id="ada8" class="quiz-answer">✅ <strong>Answer:</strong> A — "the most quickly". "Of all" = superlative (3+). For -ly adverbs: "the most" + adverb. "More quickly" = comparative (2). <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Superlative adverbs: "the most/least" + adverb. "She runs the fastest" (one syllable). "He speaks the most clearly" (multi-syllable).</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">9</span> Which sentence contains an adverb modifying an <strong>adjective</strong>?</p>
+        <div class="options">
+          <label><input type="radio" name="adq9" value="A"> A) <em>The extremely tall building touched the clouds.</em></label>
+          <label><input type="radio" name="adq9" value="B"> B) She walked extremely slowly.</label>
+          <label><input type="radio" name="adq9" value="C"> C) He extremely finished his work.</label>
+          <label><input type="radio" name="adq9" value="D"> D) They were extremely.</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada9', this)">Show Answer 💡</button>
+        <div id="ada9" class="quiz-answer">✅ <strong>Answer:</strong> A — "extremely" modifies the adjective "tall". In B: modifies adverb "slowly". In C: incorrect placement. In D: incomplete. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Adverbs often modify adjectives: "very cold", "quite difficult", "incredibly fast", "absolutely wonderful".</div></div>
+      </div>
+
+      <div class="quiz-card">
+        <p class="q-text"><span class="q-num">10</span> What type of adverb is <strong>"tomorrow"</strong> in "We will visit grandma tomorrow"?</p>
+        <div class="options">
+          <label><input type="radio" name="adq10" value="A"> A) Adverb of manner</label>
+          <label><input type="radio" name="adq10" value="B"> B) <em>Adverb of time</em></label>
+          <label><input type="radio" name="adq10" value="C"> C) Adverb of place</label>
+          <label><input type="radio" name="adq10" value="D"> D) Adverb of degree</label>
+        </div>
+        <button class="btn-answer" onclick="toggleAnswer('ada10', this)">Show Answer 💡</button>
+        <div id="ada10" class="quiz-answer">✅ <strong>Answer:</strong> B — "tomorrow" is an adverb of time (tells us <em>when</em>). Other time adverbs: now, later, today, yesterday, soon, already, early. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Adverbs of time answer "When?" Examples: "I will do it now." "She already finished." "He arrived early."</div></div>
+      </div>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      document.getElementById('qNum').textContent = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

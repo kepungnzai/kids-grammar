@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Singular & Plural Nouns</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes floatApple {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+    @keyframes bounceCupcake {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+    .float-apple { display: inline-block; animation: floatApple 2s ease-in-out infinite; }
+    .bounce-cupcake { display: inline-block; animation: bounceCupcake 1.5s ease-in-out infinite; }
+
+    .sp-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--bg-gray);
+      transition: var(--transition);
+    }
+    .sp-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
+
+    .sp-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      border-radius: var(--radius-sm);
+      border-left: 5px solid var(--primary);
+    }
+    .sp-rule .rule-icon { font-size: 2rem; }
+    .sp-rule .rule-text { flex: 1; }
+    .sp-rule .rule-text strong { color: var(--primary); font-size: 1.1rem; }
+    .sp-rule .rule-example { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem; }
+
+    .sp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .sp-table th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .sp-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 0.95rem;
+    }
+    .sp-table tr:nth-child(even) { background: #f8f9ff; }
+    .sp-table tr:hover { background: rgba(108, 99, 255, 0.05); }
+    .sp-table .singular { color: #1e88e5; font-weight: 700; }
+    .sp-table .plural { color: #e91e63; font-weight: 700; }
+
+    .sp-compare {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #e3f2fd 0%, #fce4ec 100%);
+      border: 3px dashed var(--primary);
+      border-radius: var(--radius);
+      margin: 1.5rem 0;
+    }
+    .sp-compare .sp-box {
+      text-align: center;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-sm);
+      min-width: 120px;
+    }
+    .sp-compare .sp-box.singular-box { background: rgba(30, 136, 229, 0.12); border: 3px solid #1e88e5; }
+    .sp-compare .sp-box.plural-box { background: rgba(233, 30, 99, 0.12); border: 3px solid #e91e63; }
+    .sp-compare .sp-box .big-icon { font-size: 3rem; display: block; margin-bottom: 0.3rem; }
+    .sp-compare .sp-box .label { font-weight: 800; font-size: 1.1rem; }
+    .sp-compare .sp-box .label.singular-label { color: #1e88e5; }
+    .sp-compare .sp-box .label.plural-label { color: #e91e63; }
+    .sp-compare .sp-box .word { font-size: 1.3rem; font-weight: 700; margin-top: 0.3rem; }
+    .sp-compare .sp-arrow { font-size: 2rem; color: var(--text-muted); }
+
+    .quiz-card {
+      background: var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: var(--primary); color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(108, 99, 255, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+    .btn-answer { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="singular-plural.html" class="active">S/P</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="quiz-nouns.html">Quiz</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="topic-icon">🍎</div>
+      <h2>Singular & Plural Nouns <span style="font-size:1.8rem;">— One or Many?</span></h2>
+
+      <p>In English, nouns can be <strong>singular</strong> (just one) or <strong>plural</strong> (more than one). Learning the difference is super important for speaking and writing correctly!</p>
+
+      <div class="highlight-box">
+        <p><strong>💡 Quick Tip!</strong> <strong>Singular</strong> = only ONE. <strong>Plural</strong> = MORE than one. Most of the time, we add <strong>-s</strong> or <strong>-es</strong> to make a noun plural. But watch out — some nouns are tricky and change in special ways!</p>
+      </div>
+
+      <!-- Compare Box -->
+      <div class="sp-compare">
+        <div class="sp-box singular-box">
+          <span class="big-icon">🍎</span>
+          <span class="label singular-label">SINGULAR</span>
+          <span class="word">one apple</span>
+        </div>
+        <span class="sp-arrow">➡️</span>
+        <div class="sp-box plural-box">
+          <span class="big-icon">🍎🍎</span>
+          <span class="label plural-label">PLURAL</span>
+          <span class="word">two apples</span>
+        </div>
+      </div>
+
+      <div class="sp-compare" style="background:linear-gradient(135deg, #fff3e0 0%, #fce4ec 100%);">
+        <div class="sp-box singular-box">
+          <span class="big-icon">🧁</span>
+          <span class="label singular-label">SINGULAR</span>
+          <span class="word">one cupcake</span>
+        </div>
+        <span class="sp-arrow">➡️</span>
+        <div class="sp-box plural-box">
+          <span class="big-icon">🧁🧁🧁</span>
+          <span class="label plural-label">PLURAL</span>
+          <span class="word">three cupcakes</span>
+        </div>
+      </div>
+
+      <h3>📝 Rule 1: Just Add <strong>-s</strong> (Most Nouns)</h3>
+      <p>For most nouns, simply add <strong>-s</strong> to the end to make them plural!</p>
+
+      <table class="sp-table">
+        <tr><th>Singular (One)</th><th>Plural (More Than One)</th><th>Rule</th></tr>
+        <tr><td class="singular">apple</td><td class="plural">apples</td><td>add -s</td></tr>
+        <tr><td class="singular">cupcake</td><td class="plural">cupcakes</td><td>add -s</td></tr>
+        <tr><td class="singular">cat</td><td class="plural">cats</td><td>add -s</td></tr>
+        <tr><td class="singular">book</td><td class="plural">books</td><td>add -s</td></tr>
+        <tr><td class="singular">dog</td><td class="plural">dogs</td><td>add -s</td></tr>
+        <tr><td class="singular">girl</td><td class="plural">girls</td><td>add -s</td></tr>
+      </table>
+
+      <div class="example-box">
+        <p>📝 <em>I have <strong>one apple</strong>. (singular)</em></p>
+        <p>📝 <em>I have <strong>three apples</strong>. (plural — add -s)</em></p>
+        <p>📝 <em>She ate <strong>a cupcake</strong>. (singular)</em></p>
+        <p>📝 <em>She ate <strong>five cupcakes</strong>! (plural — add -s)</em></p>
+      </div>
+
+      <h3>📝 Rule 2: Add <strong>-es</strong> (Words ending in -s, -ss, -sh, -ch, -x, -o)</h3>
+      <p>If a word ends in <strong>-s, -ss, -sh, -ch, -x, or -o</strong>, add <strong>-es</strong> to make it plural. This makes the word easier to pronounce!</p>
+
+      <table class="sp-table">
+        <tr><th>Singular (One)</th><th>Plural (More Than One)</th><th>Ending</th></tr>
+        <tr><td class="singular">bus</td><td class="plural">buses</td><td>-s → -es</td></tr>
+        <tr><td class="singular">glass</td><td class="plural">glasses</td><td>-ss → -es</td></tr>
+        <tr><td class="singular">brush</td><td class="plural">brushes</td><td>-sh → -es</td></tr>
+        <tr><td class="singular">watch</td><td class="plural">watches</td><td>-ch → -es</td></tr>
+        <tr><td class="singular">box</td><td class="plural">boxes</td><td>-x → -es</td></tr>
+        <tr><td class="singular">potato</td><td class="plural">potatoes</td><td>-o → -es</td></tr>
+      </table>
+
+      <div class="example-box">
+        <p>📝 <em>I have <strong>one box</strong> of toys. (singular)</em></p>
+        <p>📝 <em>I have <strong>two boxes</strong> of toys. (plural — add -es)</em></p>
+        <p>📝 <em>She wears <strong>a watch</strong>. (singular)</em></p>
+        <p>📝 <em>They sell <strong>many watches</strong>. (plural — add -es)</em></p>
+      </div>
+
+      <h3>📝 Rule 3: Change <strong>-y to -ies</strong> (Words ending in consonant + y)</h3>
+      <p>If a word ends in a <strong>consonant + y</strong>, change the <strong>y to i</strong> and add <strong>-es</strong>!</p>
+
+      <table class="sp-table">
+        <tr><th>Singular (One)</th><th>Plural (More Than One)</th><th>Rule</th></tr>
+        <tr><td class="singular">baby</td><td class="plural">babies</td><td>y → ies</td></tr>
+        <tr><td class="singular">cherry</td><td class="plural">cherries</td><td>y → ies</td></tr>
+        <tr><td class="singular">fly</td><td class="plural">flies</td><td>y → ies</td></tr>
+        <tr><td class="singular">puppy</td><td class="plural">puppies</td><td>y → ies</td></tr>
+        <tr><td class="singular">story</td><td class="plural">stories</td><td>y → ies</td></tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>⚠️ Watch Out!</strong> If the word ends in a <strong>vowel + y</strong> (like <em>boy, key, toy</em>), just add <strong>-s</strong>! <br>📝 <em>boy → boys, key → keys, toy → toys</em> (no change to y!)</p>
+      </div>
+
+      <h3>📝 Rule 4: Change <strong>-f or -fe to -ves</strong></h3>
+      <p>Some words ending in <strong>-f</strong> or <strong>-fe</strong> change to <strong>-ves</strong> in the plural.</p>
+
+      <table class="sp-table">
+        <tr><th>Singular (One)</th><th>Plural (More Than One)</th><th>Rule</th></tr>
+        <tr><td class="singular">leaf</td><td class="plural">leaves</td><td>-f → -ves</td></tr>
+        <tr><td class="singular">knife</td><td class="plural">knives</td><td>-fe → -ves</td></tr>
+        <tr><td class="singular">wolf</td><td class="plural">wolves</td><td>-f → -ves</td></tr>
+        <tr><td class="singular">shelf</td><td class="plural">shelves</td><td>-f → -ves</td></tr>
+      </table>
+
+      <h3>📝 Rule 5: Irregular Plurals (The Tricky Ones!)</h3>
+      <p>Some nouns don't follow any rules! They change completely or stay the same. You just have to <strong>memorise</strong> these!</p>
+
+      <table class="sp-table">
+        <tr><th>Singular (One)</th><th>Plural (More Than One)</th><th>What Happens?</th></tr>
+        <tr><td class="singular">child</td><td class="plural">children</td><td>completely different word</td></tr>
+        <tr><td class="singular">man</td><td class="plural">men</td><td>vowel changes</td></tr>
+        <tr><td class="singular">woman</td><td class="plural">women</td><td>vowel changes</td></tr>
+        <tr><td class="singular">foot</td><td class="plural">feet</td><td>vowel changes</td></tr>
+        <tr><td class="singular">tooth</td><td class="plural">teeth</td><td>vowel changes</td></tr>
+        <tr><td class="singular">mouse</td><td class="plural">mice</td><td>completely different</td></tr>
+        <tr><td class="singular">sheep</td><td class="plural">sheep</td><td>stays the same!</td></tr>
+        <tr><td class="singular">fish</td><td class="plural">fish</td><td>stays the same!</td></tr>
+        <tr><td class="singular">deer</td><td class="plural">deer</td><td>stays the same!</td></tr>
+      </table>
+
+      <div class="example-box">
+        <p>📝 <em>One <strong>child</strong> is playing. → Many <strong>children</strong> are playing.</em></p>
+        <p>📝 <em>I have one <strong>tooth</strong> missing. → I have all my <strong>teeth</strong> now!</em></p>
+        <p>📝 <em>I saw one <strong>sheep</strong>. → I saw three <strong>sheep</strong>. (same word!)</em></p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Fun Fact!</strong> The word <strong>"fish"</strong> is usually the same in singular and plural! "One fish, two fish, red fish, blue fish" — Dr. Seuss knew his grammar! But if you're talking about <strong>different kinds</strong> of fish, you can say "fishes."</p>
+      </div>
+
+      <!-- Quick Reference Card -->
+      <div class="sp-card">
+        <h3 style="margin-top:0;">📋 Quick Reference — Singular vs Plural</h3>
+        <div class="sp-rule">
+          <span class="rule-icon">✅</span>
+          <div class="rule-text">
+            <strong>Most nouns</strong>
+            <div class="rule-example">Add -s: apple → apples, cupcake → cupcakes, cat → cats</div>
+          </div>
+        </div>
+        <div class="sp-rule">
+          <span class="rule-icon">✅</span>
+          <div class="rule-text">
+            <strong>Ends in -s, -ss, -sh, -ch, -x, -o</strong>
+            <div class="rule-example">Add -es: bus → buses, box → boxes, watch → watches</div>
+          </div>
+        </div>
+        <div class="sp-rule">
+          <span class="rule-icon">✅</span>
+          <div class="rule-text">
+            <strong>Ends in consonant + y</strong>
+            <div class="rule-example">Change y to i and add -es: baby → babies, puppy → puppies</div>
+          </div>
+        </div>
+        <div class="sp-rule">
+          <span class="rule-icon">✅</span>
+          <div class="rule-text">
+            <strong>Ends in -f or -fe</strong>
+            <div class="rule-example">Change to -ves: leaf → leaves, knife → knives</div>
+          </div>
+        </div>
+        <div class="sp-rule">
+          <span class="rule-icon">⚠️</span>
+          <div class="rule-text">
+            <strong>Irregular plurals</strong>
+            <div class="rule-example">Memorise these! child → children, man → men, foot → feet, mouse → mice, sheep → sheep</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== QUIZ SECTION ===== -->
+      <section class="quiz-section">
+        <h3>🧠 Singular & Plural Quiz!</h3>
+        <p style="text-align:center; color:var(--text-muted); margin-bottom:1.5rem;">10 questions to test your knowledge!</p>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">1</span> What is the plural of <strong>"apple"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq1" value="A"> A) apple</label>
+            <label><input type="radio" name="spq1" value="B"> B) <em>apples</em></label>
+            <label><input type="radio" name="spq1" value="C"> C) applees</label>
+            <label><input type="radio" name="spq1" value="D"> D) applen</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa1', this)">Show Answer 💡</button>
+          <div id="spa1" class="quiz-answer">✅ <strong>Answer:</strong> B — "apples". Most nouns just add -s! One apple, two apples. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Rule: add -s to most nouns to make them plural.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">2</span> What is the plural of <strong>"cupcake"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq2" value="A"> A) cupcake</label>
+            <label><input type="radio" name="spq2" value="B"> B) cupcaken</label>
+            <label><input type="radio" name="spq2" value="C"> C) <em>cupcakes</em></label>
+            <label><input type="radio" name="spq2" value="D"> D) cupcakees</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa2', this)">Show Answer 💡</button>
+          <div id="spa2" class="quiz-answer">✅ <strong>Answer:</strong> C — "cupcakes". Just add -s! One cupcake, three cupcakes. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Most nouns are regular — just add -s for the plural form.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">3</span> What is the plural of <strong>"box"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq3" value="A"> A) boxs</label>
+            <label><input type="radio" name="spq3" value="B"> B) <em>boxes</em></label>
+            <label><input type="radio" name="spq3" value="C"> C) boxen</label>
+            <label><input type="radio" name="spq3" value="D"> D) boxies</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa3', this)">Show Answer 💡</button>
+          <div id="spa3" class="quiz-answer">✅ <strong>Answer:</strong> B — "boxes". Words ending in -x add -es. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Words ending in -s, -ss, -sh, -ch, -x, -o add -es: box → boxes, watch → watches.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">4</span> What is the plural of <strong>"baby"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq4" value="A"> A) babys</label>
+            <label><input type="radio" name="spq4" value="B"> B) babyes</label>
+            <label><input type="radio" name="spq4" value="C"> C) <em>babies</em></label>
+            <label><input type="radio" name="spq4" value="D"> D) babyn</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa4', this)">Show Answer 💡</button>
+          <div id="spa4" class="quiz-answer">✅ <strong>Answer:</strong> C — "babies". Consonant + y → change y to i and add -es. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 baby → babies, puppy → puppies, cherry → cherries. But vowel + y: boy → boys, key → keys.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">5</span> What is the plural of <strong>"leaf"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq5" value="A"> A) leafs</label>
+            <label><input type="radio" name="spq5" value="B"> B) leafes</label>
+            <label><input type="radio" name="spq5" value="C"> C) <em>leaves</em></label>
+            <label><input type="radio" name="spq5" value="D"> D) leafen</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa5', this)">Show Answer 💡</button>
+          <div id="spa5" class="quiz-answer">✅ <strong>Answer:</strong> C — "leaves". Words ending in -f or -fe change to -ves. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 leaf → leaves, knife → knives, wolf → wolves, shelf → shelves.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">6</span> What is the plural of <strong>"child"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq6" value="A"> A) childs</label>
+            <label><input type="radio" name="spq6" value="B"> B) childes</label>
+            <label><input type="radio" name="spq6" value="C"> C) <em>children</em></label>
+            <label><input type="radio" name="spq6" value="D"> D) childrens</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa6', this)">Show Answer 💡</button>
+          <div id="spa6" class="quiz-answer">✅ <strong>Answer:</strong> C — "children". This is an irregular plural — it changes completely! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Irregular plurals: child→children, man→men, woman→women, mouse→mice, foot→feet, tooth→teeth.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">7</span> What is the plural of <strong>"sheep"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq7" value="A"> A) sheeps</label>
+            <label><input type="radio" name="spq7" value="B"> B) sheepes</label>
+            <label><input type="radio" name="spq7" value="C"> C) <em>sheep</em></label>
+            <label><input type="radio" name="spq7" value="D"> D) sheepen</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa7', this)">Show Answer 💡</button>
+          <div id="spa7" class="quiz-answer">✅ <strong>Answer:</strong> C — "sheep" stays the same! One sheep, three sheep. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Some nouns don't change: sheep, fish, deer, moose, aircraft, species. They are the same in singular and plural!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">8</span> Which sentence is <strong>correct</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq8" value="A"> A) I have two <em>apple</em>.</label>
+            <label><input type="radio" name="spq8" value="B"> B) I have two <em>apples</em>.</label>
+            <label><input type="radio" name="spq8" value="C"> C) I have two <em>appleses</em>.</label>
+            <label><input type="radio" name="spq8" value="D"> D) I have two <em>applen</em>.</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa8', this)">Show Answer 💡</button>
+          <div id="spa8" class="quiz-answer">✅ <strong>Answer:</strong> B — "I have two apples." When there are 2 or more, use the plural form! <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Singular = 1 (one apple). Plural = 2+ (two apples, three apples, many apples).</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">9</span> What is the plural of <strong>"man"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq9" value="A"> A) mans</label>
+            <label><input type="radio" name="spq9" value="B"> B) <em>men</em></label>
+            <label><input type="radio" name="spq9" value="C"> C) manes</label>
+            <label><input type="radio" name="spq9" value="D"> D) mannen</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa9', this)">Show Answer 💡</button>
+          <div id="spa9" class="quiz-answer">✅ <strong>Answer:</strong> B — "men". The vowel changes from a to e. Same pattern: woman → women. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Irregular plurals often change the vowel: man→men, woman→women, foot→feet, tooth→teeth, goose→geese.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">10</span> What is the plural of <strong>"potato"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="spq10" value="A"> A) potatos</label>
+            <label><input type="radio" name="spq10" value="B"> B) <em>potatoes</em></label>
+            <label><input type="radio" name="spq10" value="C"> C) potato</label>
+            <label><input type="radio" name="spq10" value="D"> D) potatoen</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('spa10', this)">Show Answer 💡</button>
+          <div id="spa10" class="quiz-answer">✅ <strong>Answer:</strong> B — "potatoes". Words ending in -o add -es. Same: tomato → tomatoes, hero → heroes. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 But some -o words just add -s: photo → photos, piano → pianos, video → videos.</div></div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+    document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.addEventListener('change', function() {
+      document.getElementById('qNum').textContent = document.querySelectorAll('.quiz-card input[type="radio"]:checked').length;
+    }));
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

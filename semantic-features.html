@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Semantic Features</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== Diagram Styles ===== */
+    .sf-hero { text-align: center; margin-bottom: 2rem; }
+    .sf-hero h2 { font-size: 2rem; }
+    .sf-hero .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+    /* Feature Grid / Matrix */
+    .feature-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .feature-matrix th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .feature-matrix th:first-child { text-align: left; }
+    .feature-matrix td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .feature-matrix td:first-child { text-align: left; font-weight: 700; }
+    .feature-matrix tr:nth-child(even) { background: #f8f9ff; }
+    .feature-matrix tr:hover { background: rgba(108, 99, 255, 0.05); }
+    .feature-plus { color: #43a047; font-weight: 800; font-size: 1.1rem; }
+    .feature-minus { color: #e53935; font-weight: 800; font-size: 1.1rem; }
+    .feature-plus-bg { background: rgba(67, 160, 71, 0.12) !important; }
+    .feature-minus-bg { background: rgba(229, 57, 53, 0.1) !important; }
+
+    /* Venn Diagram */
+    .venn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      padding: 2rem 1rem;
+      position: relative;
+      min-height: 220px;
+      flex-wrap: wrap;
+    }
+    .venn-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      padding: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .venn-circle.c1 { background: rgba(30, 136, 229, 0.2); border: 3px solid #1e88e5; margin-right: -40px; }
+    .venn-circle.c2 { background: rgba(233, 30, 99, 0.2); border: 3px solid #e91e63; margin-left: -40px; }
+    .venn-overlap {
+      position: absolute;
+      z-index: 3;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      background: rgba(108, 99, 255, 0.12);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 2px dashed var(--primary);
+    }
+
+    /* Tree Diagram */
+    .tree-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+    .tree-root {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 0.5rem;
+    }
+    .tree-branches {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      position: relative;
+      padding-top: 1.5rem;
+    }
+    .tree-branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 1.5rem;
+      background: var(--text-muted);
+    }
+    .tree-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 120px;
+      max-width: 200px;
+      position: relative;
+    }
+    .tree-branch::before {
+      content: '';
+      position: absolute;
+      top: -1.5rem;
+      width: 100%;
+      height: 2px;
+      background: var(--text-muted);
+    }
+    .tree-node {
+      background: var(--bg-gray);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    .tree-node:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); transition: var(--transition); }
+    .tree-children {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .tree-leaf {
+      background: var(--white);
+      border: 2px solid var(--accent-green);
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2e7d32;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Feature Diagram Card */
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--bg-gray);
+      transition: var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .feature-card h3 { margin-top: 0; color: var(--primary); }
+    .feature-card .fc-icon { font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem; }
+
+    /* Semantic Feature Box */
+    .sem-box {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1.2rem;
+      margin: 0.5rem 0;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      border-radius: var(--radius-sm);
+      border-left: 5px solid var(--primary);
+    }
+    .sem-box .word { font-weight: 800; font-size: 1.1rem; min-width: 80px; color: var(--primary-dark); }
+    .sem-box .features { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .sem-box .feature-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .feature-tag.plus { background: #c8e6c9; color: #2e7d32; }
+    .feature-tag.minus { background: #fce4ec; color: #c62828; }
+
+    /* Comparison Cards */
+    .compare-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .compare-card {
+      flex: 1;
+      min-width: 150px;
+      background: var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      border-top: 4px solid var(--primary);
+    }
+    .compare-card .cc-icon { font-size: 2rem; }
+    .compare-card .cc-word { font-weight: 800; font-size: 1.2rem; margin: 0.3rem 0; }
+    .compare-card .cc-features { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Quiz Styles */
+    .quiz-card {
+      background: var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: var(--primary); color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(108, 99, 255, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+    .btn-answer { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } .venn-circle { width: 120px; height: 120px; font-size: 0.85rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="singular-plural.html">S/P</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="semantic-features.html" class="active">Semantics</a></li>
+      <li><a href="lexical-relationships.html">Lexical</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="sf-hero">
+        <div class="topic-icon">🧩</div>
+        <h2>Semantic Features <span style="color:var(--primary);">🧩</span></h2>
+        <p class="subtitle">The secret hack to understanding word meanings — break words into tiny meaning pieces!</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>💡 What is a Semantic Feature?</strong> Every word is made of tiny <strong>meaning building blocks</strong> called semantic features. Just like LEGO bricks combine to make different things, semantic features combine to make different word meanings! This is a <strong>superpower hack</strong> that helps you understand and remember words better.</p>
+      </div>
+
+      <!-- ===== SECTION 1: The LEGO Brick Analogy ===== -->
+      <h3>🧱 The LEGO Brick Analogy — How Words Are Built</h3>
+      <p>Imagine every word is built from <strong>LEGO bricks</strong> of meaning. Each brick is a <strong>feature</strong> — a tiny piece of meaning. Words that share bricks are similar. Words with different bricks are different!</p>
+
+      <div class="feature-card">
+        <div class="fc-icon">👨👩👧👦</div>
+        <h3 style="text-align:center;">The "People" LEGO Bricks</h3>
+        <p style="text-align:center; color:var(--text-muted); margin-bottom:1rem;">Every person-word is built from these features:</p>
+        <div class="sem-box">
+          <span class="word">man</span>
+          <div class="features">
+            <span class="feature-tag plus">+HUMAN</span>
+            <span class="feature-tag plus">+MALE</span>
+            <span class="feature-tag plus">+ADULT</span>
+          </div>
+        </div>
+        <div class="sem-box">
+          <span class="word">woman</span>
+          <div class="features">
+            <span class="feature-tag plus">+HUMAN</span>
+            <span class="feature-tag minus">-MALE</span>
+            <span class="feature-tag plus">+ADULT</span>
+          </div>
+        </div>
+        <div class="sem-box">
+          <span class="word">boy</span>
+          <div class="features">
+            <span class="feature-tag plus">+HUMAN</span>
+            <span class="feature-tag plus">+MALE</span>
+            <span class="feature-tag minus">-ADULT</span>
+          </div>
+        </div>
+        <div class="sem-box">
+          <span class="word">girl</span>
+          <div class="features">
+            <span class="feature-tag plus">+HUMAN</span>
+            <span class="feature-tag minus">-MALE</span>
+            <span class="feature-tag minus">-ADULT</span>
+          </div>
+        </div>
+        <div class="sem-box">
+          <span class="word">child</span>
+          <div class="features">
+            <span class="feature-tag plus">+HUMAN</span>
+            <span class="feature-tag minus">-ADULT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <p><strong>🧠 See the pattern?</strong> The <span class="feature-tag plus">+</span> means the word HAS that feature. The <span class="feature-tag minus">-</span> means it does NOT have it.</p>
+        <p>📝 <em>man</em> = [+HUMAN, +MALE, +ADULT] — a human who is male and adult</p>
+        <p>📝 <em>girl</em> = [+HUMAN, -MALE, -ADULT] — a human who is NOT male and NOT adult</p>
+        <p>📝 <em>child</em> = [+HUMAN, -ADULT] — a human who is not adult (gender doesn't matter!)</p>
+      </div>
+
+      <!-- ===== SECTION 2: The Feature Matrix Diagram ===== -->
+      <h3>📊 The Feature Matrix — See All Words at Once!</h3>
+      <p>This <strong>matrix</strong> is like a cheat sheet. Each row is a word, each column is a feature. <span style="color:#43a047;font-weight:700;">➕</span> = has it, <span style="color:#e53935;font-weight:700;">➖</span> = doesn't have it. Look how one feature change creates a completely different word!</p>
+
+      <table class="feature-matrix">
+        <tr>
+          <th>Word</th>
+          <th>👤 HUMAN</th>
+          <th>♂️ MALE</th>
+          <th>🎂 ADULT</th>
+          <th>🦁 ANIMAL</th>
+        </tr>
+        <tr>
+          <td>man</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+        </tr>
+        <tr>
+          <td>woman</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+        </tr>
+        <tr>
+          <td>boy</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+        </tr>
+        <tr>
+          <td>girl</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+        </tr>
+        <tr>
+          <td>bull</td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>cow</td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>calf</td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <p><strong>🌟 The Hack!</strong> Look at the matrix — <strong>man</strong> and <strong>bull</strong> share [+MALE, +ADULT] but differ in HUMAN vs ANIMAL. <strong>Boy</strong> and <strong>man</strong> share [+HUMAN, +MALE] but differ in ADULT. Change just ONE feature and you get a completely different word! This is how your brain organises vocabulary naturally.</p>
+      </div>
+
+      <!-- ===== SECTION 3: Venn Diagram ===== -->
+      <h3>🔄 Venn Diagram — How Words Overlap</h3>
+      <p>Words that share features <strong>overlap</strong> in meaning. The more features they share, the more similar they are!</p>
+
+      <div class="feature-card">
+        <h3 style="text-align:center;">man vs woman — What's the same? What's different?</h3>
+        <div class="venn-container">
+          <div class="venn-circle c1">
+            <span style="font-size:1.5rem;">👨</span>
+            <span>MAN</span>
+            <span style="font-size:0.8rem;color:#1e88e5;">+MALE</span>
+          </div>
+          <div class="venn-circle c2">
+            <span style="font-size:1.5rem;">👩</span>
+            <span>WOMAN</span>
+            <span style="font-size:0.8rem;color:#e91e63;">-MALE</span>
+          </div>
+          <div class="venn-overlap" style="top:50%;left:50%;transform:translate(-50%,-50%);">
+            <span style="font-size:1.2rem;">✅ SHARED</span><br>
+            <span style="font-size:0.8rem;">+HUMAN</span><br>
+            <span style="font-size:0.8rem;">+ADULT</span>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;">Both are human and adult. The only difference is MALE vs NOT MALE!</p>
+      </div>
+
+      <!-- ===== SECTION 4: Animal Features ===== -->
+      <h3>🐾 Animal Feature Analysis — How Animals Are Different</h3>
+      <p>Let's break down animals using semantic features. This is how scientists and dictionaries organise the animal kingdom!</p>
+
+      <table class="feature-matrix">
+        <tr>
+          <th>Animal</th>
+          <th>🐾 LEGS</th>
+          <th>🪽 WINGS</th>
+          <th>🌊 SWIMS</th>
+          <th>🦁 WILD</th>
+          <th>🥩 MEAT-EATER</th>
+        </tr>
+        <tr>
+          <td>dog</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>bird</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+        </tr>
+        <tr>
+          <td>fish</td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>cat</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>shark</td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>eagle</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <p><strong>🔍 What the matrix tells us:</strong></p>
+        <p>📝 <em>dog</em> and <em>cat</em> share almost all features — that's why they are both <strong>pets</strong> and <strong>mammals</strong>!</p>
+        <p>📝 <em>fish</em> and <em>shark</em> share all features — a shark IS a type of fish!</p>
+        <p>📝 <em>bird</em> and <em>eagle</em> share all features — an eagle IS a type of bird!</p>
+        <p>📝 The <span style="color:#7b1fa2;font-weight:800;">?</span> means the feature can vary — some birds eat meat, some don't!</p>
+      </div>
+
+      <!-- ===== SECTION 5: Action Verbs Features ===== -->
+      <h3>🏃 Action Verb Features — How Actions Are Different</h3>
+      <p>Even verbs have semantic features! Let's break down walking verbs:</p>
+
+      <table class="feature-matrix">
+        <tr>
+          <th>Verb</th>
+          <th>🚶 MOVE</th>
+          <th>⚡ FAST</th>
+          <th>🦶 FEET</th>
+          <th>😊 HAPPY</th>
+          <th>🎯 PURPOSE</th>
+        </tr>
+        <tr>
+          <td>walk</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+        </tr>
+        <tr>
+          <td>run</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+        </tr>
+        <tr>
+          <td>sprint</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>jog</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+        </tr>
+        <tr>
+          <td>skip</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+        </tr>
+        <tr>
+          <td>crawl</td>
+          <td class="feature-plus-bg"><span class="feature-plus">+</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td class="feature-minus-bg"><span class="feature-minus">-</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+          <td style="background:#f3e5f5;"><span style="color:#7b1fa2;font-weight:800;">?</span></td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <p><strong>🔍 What we can see:</strong></p>
+        <p>📝 <em>walk</em> and <em>run</em> differ only in <strong>FAST</strong> — running is just fast walking!</p>
+        <p>📝 <em>run</em> and <em>sprint</em> differ in <strong>PURPOSE</strong> — sprinting has a goal (to go as fast as possible)</p>
+        <p>📝 <em>jog</em> and <em>skip</em> both have <strong>+HAPPY</strong> — they are fun movements!</p>
+        <p>📝 <em>crawl</em> is the only one without <strong>FEET</strong> — you use hands and knees!</p>
+      </div>
+
+      <!-- ===== SECTION 6: The Tree Diagram ===== -->
+      <h3>🌳 Tree Diagram — How Words Are Organised in Your Brain</h3>
+      <p>Your brain organises words like a <strong>family tree</strong>. The most general word is at the top, and more specific words are below. This is called a <strong>hierarchy</strong>!</p>
+
+      <div class="feature-card">
+        <div class="tree-container">
+          <div class="tree-root">🐾 ANIMAL</div>
+          <div class="tree-branches">
+            <div class="tree-branch">
+              <div class="tree-node">🐕 MAMMAL</div>
+              <div class="tree-children">
+                <span class="tree-leaf">dog</span>
+                <span class="tree-leaf">cat</span>
+                <span class="tree-leaf">horse</span>
+                <span class="tree-leaf">cow</span>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-node">🕊️ BIRD</div>
+              <div class="tree-children">
+                <span class="tree-leaf">eagle</span>
+                <span class="tree-leaf">sparrow</span>
+                <span class="tree-leaf">penguin</span>
+                <span class="tree-leaf">parrot</span>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-node">🐟 FISH</div>
+              <div class="tree-children">
+                <span class="tree-leaf">shark</span>
+                <span class="tree-leaf">salmon</span>
+                <span class="tree-leaf">clownfish</span>
+                <span class="tree-leaf">goldfish</span>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-node">🦎 REPTILE</div>
+              <div class="tree-children">
+                <span class="tree-leaf">snake</span>
+                <span class="tree-leaf">lizard</span>
+                <span class="tree-leaf">turtle</span>
+                <span class="tree-leaf">crocodile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem;">🌳 ANIMAL → MAMMAL → dog. Each level gets more specific!</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 The Hack!</strong> When you learn a new word, ask yourself: <strong>"What features does this word have?"</strong> and <strong>"What category does it belong to?"</strong> This helps your brain file the word in the right place, making it easier to remember and use!</p>
+      </div>
+
+      <!-- ===== SECTION 7: More Examples ===== -->
+      <h3>📚 More Semantic Feature Examples</h3>
+
+      <div class="compare-row">
+        <div class="compare-card">
+          <div class="cc-icon">🪑</div>
+          <div class="cc-word">chair</div>
+          <div class="cc-features">+FURNITURE<br>+SIT<br>+ONE PERSON<br>-ARMRESTS</div>
+        </div>
+        <div class="compare-card" style="border-top-color:#e91e63;">
+          <div class="cc-icon">🛋️</div>
+          <div class="cc-word">sofa</div>
+          <div class="cc-features">+FURNITURE<br>+SIT<br>+MANY PEOPLE<br>+ARMRESTS</div>
+        </div>
+        <div class="compare-card" style="border-top-color:#43a047;">
+          <div class="cc-icon">🪑</div>
+          <div class="cc-word">stool</div>
+          <div class="cc-features">+FURNITURE<br>+SIT<br>+ONE PERSON<br>-BACKREST</div>
+        </div>
+      </div>
+
+      <div class="compare-row">
+        <div class="compare-card" style="border-top-color:#fb8c00;">
+          <div class="cc-icon">☕</div>
+          <div class="cc-word">coffee</div>
+          <div class="cc-features">+DRINK<br>+HOT<br>+CAFFEINE<br>+BITTER</div>
+        </div>
+        <div class="compare-card" style="border-top-color:#8e24aa;">
+          <div class="cc-icon">🧃</div>
+          <div class="cc-word">juice</div>
+          <div class="cc-features">+DRINK<br>-HOT<br>-CAFFEINE<br>+SWEET</div>
+        </div>
+        <div class="compare-card" style="border-top-color:#1e88e5;">
+          <div class="cc-icon">🥛</div>
+          <div class="cc-word">milk</div>
+          <div class="cc-features">+DRINK<br>-HOT<br>-CAFFEINE<br>+CREAMY</div>
+        </div>
+      </div>
+
+      <!-- ===== QUIZ ===== -->
+      <section class="quiz-section">
+        <h3>🧠 Semantic Features Quiz!</h3>
+        <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">10 questions to test your knowledge!</p>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">1</span> What semantic features does <strong>"woman"</strong> have?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq1" value="A"> A) +HUMAN, +MALE, +ADULT</label>
+            <label><input type="radio" name="sfq1" value="B"> B) <em>+HUMAN, -MALE, +ADULT</em></label>
+            <label><input type="radio" name="sfq1" value="C"> C) +HUMAN, -MALE, -ADULT</label>
+            <label><input type="radio" name="sfq1" value="D"> D) -HUMAN, -MALE, +ADULT</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa1', this)">Show Answer 💡</button>
+          <div id="sfa1" class="quiz-answer">✅ <strong>Answer:</strong> B — woman = [+HUMAN, -MALE, +ADULT]. She is human, not male, and adult. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Compare: man = [+HUMAN, +MALE, +ADULT]. The only difference is MALE vs -MALE!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">2</span> What is the difference between <strong>"walk"</strong> and <strong>"run"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq2" value="A"> A) walk uses feet, run doesn't</label>
+            <label><input type="radio" name="sfq2" value="B"> B) <em>run is +FAST, walk is -FAST</em></label>
+            <label><input type="radio" name="sfq2" value="C"> C) walk is +HAPPY, run is -HAPPY</label>
+            <label><input type="radio" name="sfq2" value="D"> D) they are exactly the same</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa2', this)">Show Answer 💡</button>
+          <div id="sfa2" class="quiz-answer">✅ <strong>Answer:</strong> B — Both have +MOVE and +FEET, but run is +FAST and walk is -FAST. Running is just fast walking! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Semantic features help you see exactly how words are different. One feature change = different word!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">3</span> Which word shares the MOST features with <strong>"dog"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq3" value="A"> A) bird</label>
+            <label><input type="radio" name="sfq3" value="B"> B) <em>cat</em></label>
+            <label><input type="radio" name="sfq3" value="C"> C) fish</label>
+            <label><input type="radio" name="sfq3" value="D"> D) snake</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa3', this)">Show Answer 💡</button>
+          <div id="sfa3" class="quiz-answer">✅ <strong>Answer:</strong> B — cat. Both are [+LEGS, -WINGS, -SWIMS, -WILD, +MEAT-EATER]. They share almost all features! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 That's why dogs and cats are both pets and mammals — they share most semantic features!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">4</span> What feature do <strong>"man"</strong> and <strong>"bull"</strong> share?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq4" value="A"> A) +HUMAN</label>
+            <label><input type="radio" name="sfq4" value="B"> B) <em>+MALE and +ADULT</em></label>
+            <label><input type="radio" name="sfq4" value="C"> C) +ANIMAL</label>
+            <label><input type="radio" name="sfq4" value="D"> D) they share nothing</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa4', this)">Show Answer 💡</button>
+          <div id="sfa4" class="quiz-answer">✅ <strong>Answer:</strong> B — Both are [+MALE, +ADULT]. Man is [+HUMAN], bull is [+ANIMAL]. They differ in HUMAN vs ANIMAL but share gender and age! <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 This is why we say "strong as a bull" — both are strong adult males!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">5</span> What semantic features does <strong>"child"</strong> have?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq5" value="A"> A) +HUMAN, +MALE, -ADULT</label>
+            <label><input type="radio" name="sfq5" value="B"> B) +HUMAN, +ADULT</label>
+            <label><input type="radio" name="sfq5" value="C"> C) <em>+HUMAN, -ADULT</em></label>
+            <label><input type="radio" name="sfq5" value="D"> D) -HUMAN, -ADULT</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa5', this)">Show Answer 💡</button>
+          <div id="sfa5" class="quiz-answer">✅ <strong>Answer:</strong> C — "child" = [+HUMAN, -ADULT]. Gender doesn't matter! A child can be a boy or a girl. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 "Child" is a general word that doesn't specify gender. "Boy" and "girl" add the MALE feature.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">6</span> In the tree diagram, which is the MOST general category?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq6" value="A"> A) dog</label>
+            <label><input type="radio" name="sfq6" value="B"> B) mammal</label>
+            <label><input type="radio" name="sfq6" value="C"> C) <em>animal</em></label>
+            <label><input type="radio" name="sfq6" value="D"> D) puppy</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa6', this)">Show Answer 💡</button>
+          <div id="sfa6" class="quiz-answer">✅ <strong>Answer:</strong> C — "animal" is at the top of the tree. It is the most general. "Dog" is more specific. "Puppy" is even more specific! <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Tree diagrams: top = general, bottom = specific. ANIMAL → MAMMAL → DOG → PUPPY.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">7</span> What feature is DIFFERENT between <strong>"chair"</strong> and <strong>"sofa"</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq7" value="A"> A) +FURNITURE</label>
+            <label><input type="radio" name="sfq7" value="B"> B) <em>+ONE PERSON vs +MANY PEOPLE</em></label>
+            <label><input type="radio" name="sfq7" value="C"> C) +SIT</label>
+            <label><input type="radio" name="sfq7" value="D"> D) they are exactly the same</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa7', this)">Show Answer 💡</button>
+          <div id="sfa7" class="quiz-answer">✅ <strong>Answer:</strong> B — A chair is for one person, a sofa is for many people. Both are +FURNITURE and +SIT. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Semantic features help you choose the right word! "Please sit on the chair" (one person) vs "Please sit on the sofa" (many people).</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">8</span> What does the <span class="feature-tag minus">-</span> (minus) sign mean in semantic features?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq8" value="A"> A) the word has that feature</label>
+            <label><input type="radio" name="sfq8" value="B"> B) <em>the word does NOT have that feature</em></label>
+            <label><input type="radio" name="sfq8" value="C"> C) the word might have that feature</label>
+            <label><input type="radio" name="sfq8" value="D"> D) the word is negative</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa8', this)">Show Answer 💡</button>
+          <div id="sfa8" class="quiz-answer">✅ <strong>Answer:</strong> B — <span class="feature-tag minus">-</span> means the word does NOT have that feature. <span class="feature-tag plus">+</span> means it HAS it. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Example: girl = [-MALE] means a girl is NOT male. boy = [+MALE] means a boy IS male.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">9</span> Which two words differ ONLY in the WILD feature?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq9" value="A"> A) dog and bird</label>
+            <label><input type="radio" name="sfq9" value="B"> B) <em>cat and lion</em></label>
+            <label><input type="radio" name="sfq9" value="C"> C) fish and shark</label>
+            <label><input type="radio" name="sfq9" value="D"> D) eagle and sparrow</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa9', this)">Show Answer 💡</button>
+          <div id="sfa9" class="quiz-answer">✅ <strong>Answer:</strong> B — Cat = [-WILD] (pet), Lion = [+WILD] (wild). They share all other features: +LEGS, -WINGS, -SWIMS, +MEAT-EATER. A lion is basically a wild cat! <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 This is why lions are called "big cats" — they share almost all features with house cats except WILD!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">10</span> What is the semantic feature hack for learning new words?</p>
+          <div class="options">
+            <label><input type="radio" name="sfq10" value="A"> A) just memorise the dictionary</label>
+            <label><input type="radio" name="sfq10" value="B"> B) <em>ask: "What features does this word have? What category does it belong to?"</em></label>
+            <label><input type="radio" name="sfq10" value="C"> C) only learn nouns</label>
+            <label><input type="radio" name="sfq10" value="D"> D) ignore word meanings</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('sfa10', this)">Show Answer 💡</button>
+          <div id="sfa10" class="quiz-answer">✅ <strong>Answer:</strong> B — Break words into features and find their category in the tree. This helps your brain file and remember words better! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 The semantic feature hack: 1) Find the features (+HUMAN, +MALE, etc.) 2) Find the category in the tree 3) Compare with similar words!</div></div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>

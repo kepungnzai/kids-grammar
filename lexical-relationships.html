@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KidRead - Lexical Relationships</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lr-hero { text-align: center; margin-bottom: 2rem; }
+    .lr-hero h2 { font-size: 2rem; }
+    .lr-hero .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+    /* ===== Relationship Cards ===== */
+    .rel-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--bg-gray);
+      transition: var(--transition);
+    }
+    .rel-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .rel-card .rel-icon { font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem; }
+    .rel-card .rel-name { font-size: 1.4rem; font-weight: 800; color: var(--primary); text-align: center; }
+    .rel-card .rel-desc { text-align: center; color: var(--text-muted); margin-bottom: 1rem; }
+
+    /* ===== Synonym Cards ===== */
+    .syn-pair {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      margin: 0.4rem 0;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-radius: var(--radius-sm);
+      border-left: 5px solid #43a047;
+    }
+    .syn-pair .syn-word { font-weight: 800; font-size: 1.1rem; color: #2e7d32; min-width: 100px; }
+    .syn-pair .syn-arrow { color: var(--text-muted); font-weight: 800; }
+    .syn-pair .syn-meaning { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ===== Antonym Cards ===== */
+    .ant-pair {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      margin: 0.4rem 0;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      border-radius: var(--radius-sm);
+      border-left: 5px solid #e91e63;
+    }
+    .ant-pair .ant-word { font-weight: 800; font-size: 1.1rem; color: #c2185b; min-width: 100px; }
+    .ant-pair .ant-vs { color: var(--text-muted); font-weight: 800; }
+    .ant-pair .ant-meaning { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ===== Hyponymy Tree ===== */
+    .hyp-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .hyp-root {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-md);
+    }
+    .hyp-level {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      width: 100%;
+      position: relative;
+      padding-top: 1.5rem;
+    }
+    .hyp-level::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 1.5rem;
+      background: var(--text-muted);
+    }
+    .hyp-item {
+      background: var(--bg-gray);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      min-width: 100px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .hyp-item::before {
+      content: '';
+      position: absolute;
+      top: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 1.5rem;
+      background: var(--text-muted);
+    }
+    .hyp-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); transition: var(--transition); }
+    .hyp-item .hyp-examples { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; margin-top: 0.2rem; }
+
+    /* ===== Scales & Gradients ===== */
+    .scale-container {
+      padding: 1.5rem 0;
+    }
+    .scale-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(90deg, #e3f2fd, #fce4ec);
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      position: relative;
+      margin: 0.5rem 0;
+    }
+    .scale-item {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--white);
+      border-radius: 50px;
+      box-shadow: var(--shadow-sm);
+    }
+    .scale-arrow { color: var(--text-muted); font-weight: 800; font-size: 1.2rem; }
+
+    /* ===== Example Boxes ===== */
+    .lr-example {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border-left: 5px solid #1e88e5;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .lr-example p { margin: 0.3rem 0; }
+
+    /* ===== Quiz ===== */
+    .quiz-card {
+      background: var(--bg-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+    .quiz-card:hover { box-shadow: var(--shadow-sm); }
+    .quiz-card .q-num { display: inline-block; background: var(--primary); color: #fff; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 0.85rem; margin-right: 0.5rem; }
+    .quiz-card .q-text { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.8rem; line-height: 1.6; }
+    .quiz-card .options { padding-left: 2.2rem; margin-bottom: 0.8rem; }
+    .quiz-card .options label { display: block; padding: 0.4rem 0.7rem; margin: 0.3rem 0; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+    .quiz-card .options label:hover { background: rgba(108, 99, 255, 0.06); }
+    .quiz-card .options input[type="radio"] { margin-right: 0.5rem; accent-color: var(--primary); }
+    .btn-answer { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .btn-answer:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .quiz-answer { display: none; margin-top: 0.8rem; padding: 1rem; background: var(--white); border-radius: var(--radius-sm); border-left: 4px solid var(--accent-green); font-size: 0.95rem; line-height: 1.6; }
+    .quiz-answer.show { display: block; animation: fadeInUp 0.3s ease-out; }
+    .quiz-answer strong { color: var(--primary); }
+    .quiz-answer .explain { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .diff-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .diff-easy { background: #c8e6c9; color: #2e7d32; }
+    .diff-medium { background: #fff3e0; color: #e65100; }
+    .diff-hard { background: #fce4ec; color: #c62828; }
+    @media (max-width: 768px) { .quiz-card .options { padding-left: 0.5rem; } .scale-bar { flex-wrap: wrap; gap: 0.3rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="KidRead Logo" class="logo-img"><h1 class="logo-text">Kid<span>Read</span></h1></a>
+    <nav><ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nouns.html">Nouns</a></li>
+      <li><a href="singular-plural.html">S/P</a></li>
+      <li><a href="verbs.html">Verbs</a></li>
+      <li><a href="adjectives.html">Adjectives</a></li>
+      <li><a href="pronouns.html">Pronouns</a></li>
+      <li><a href="adverbs.html">Adverbs</a></li>
+      <li><a href="semantic-features.html">Semantics</a></li>
+      <li><a href="lexical-relationships.html" class="active">Lexical</a></li>
+    </ul></nav>
+  </header>
+  <main class="content-wrapper">
+    <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    <article class="article">
+      <div class="lr-hero">
+        <div class="topic-icon">🔗</div>
+        <h2>Lexical Relationships <span style="color:var(--primary);">🔗</span></h2>
+        <p class="subtitle">Learn how words relate to each other — same meaning, opposite meaning, and categories!</p>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>💡 What is a Lexical Relationship?</strong> Words don't live alone — they have <strong>relationships</strong> with other words! Some words mean the SAME thing (synonyms), some mean the OPPOSITE (antonyms), and some are a TYPE of another word (hyponyms). Understanding these relationships is like having a <strong>map of the English vocabulary</strong>!</p>
+      </div>
+
+      <!-- ===== SECTION 1: SYNONYMY ===== -->
+      <div class="rel-card">
+        <div class="rel-icon">🔄</div>
+        <div class="rel-name">Synonymy — Words That Mean the Same</div>
+        <div class="rel-desc">Synonyms are words that have the <strong>same or very similar meaning</strong>. You can swap them in a sentence and it will still make sense!</div>
+
+        <div class="lr-example">
+          <p>📝 <em>The <strong>big</strong> dog is <strong>happy</strong>.</em></p>
+          <p>📝 <em>The <strong>large</strong> dog is <strong>glad</strong>.</em> (same meaning, different words!)</p>
+        </div>
+
+        <h4 style="color:var(--primary);margin-top:1rem;">📚 Common Synonym Pairs</h4>
+
+        <div class="syn-pair"><span class="syn-word">big</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">large, huge, giant</span> <span class="syn-meaning">— all mean "more than average size"</span></div>
+        <div class="syn-pair"><span class="syn-word">happy</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">glad, joyful, cheerful</span> <span class="syn-meaning">— all mean "feeling good"</span></div>
+        <div class="syn-pair"><span class="syn-word">smart</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">clever, intelligent, bright</span> <span class="syn-meaning">— all mean "good at learning"</span></div>
+        <div class="syn-pair"><span class="syn-word">fast</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">quick, speedy, rapid</span> <span class="syn-meaning">— all mean "moving at high speed"</span></div>
+        <div class="syn-pair"><span class="syn-word">begin</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">start, commence</span> <span class="syn-meaning">— all mean "to start something"</span></div>
+        <div class="syn-pair"><span class="syn-word">pretty</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">beautiful, lovely, gorgeous</span> <span class="syn-meaning">— all mean "nice to look at"</span></div>
+        <div class="syn-pair"><span class="syn-word">angry</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">mad, furious, annoyed</span> <span class="syn-meaning">— all mean "feeling upset"</span></div>
+        <div class="syn-pair"><span class="syn-word">tired</span> <span class="syn-arrow">↔</span> <span class="syn-word" style="color:#2e7d32;">exhausted, sleepy, weary</span> <span class="syn-meaning">— all mean "need rest"</span></div>
+
+        <div class="highlight-box" style="margin-top:1rem;">
+          <p><strong>🌟 Tip!</strong> Synonyms make your writing more interesting! Instead of saying "happy" five times, you can say "glad", "joyful", "cheerful", "delighted". But be careful — synonyms aren't always 100% interchangeable! <em>I'm <strong>glad</strong> you came</em> sounds natural, but <em>I'm <strong>joyful</strong> you came</em> sounds a bit strange.</p>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 2: ANTONYMY ===== -->
+      <div class="rel-card">
+        <div class="rel-icon">⚡</div>
+        <div class="rel-name">Antonymy — Words That Mean the Opposite</div>
+        <div class="rel-desc">Antonyms are words with <strong>opposite meanings</strong>. Learning antonyms helps you understand words better because you know what they are NOT!</div>
+
+        <div class="lr-example">
+          <p>📝 <em>The opposite of <strong>hot</strong> is <strong>cold</strong>.</em></p>
+          <p>📝 <em>The opposite of <strong>happy</strong> is <strong>sad</strong>.</em></p>
+        </div>
+
+        <h4 style="color:#c2185b;margin-top:1rem;">📚 Common Antonym Pairs</h4>
+
+        <div class="ant-pair"><span class="ant-word">hot</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">cold</span> <span class="ant-meaning">— temperature opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">big</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">small</span> <span class="ant-meaning">— size opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">fast</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">slow</span> <span class="ant-meaning">— speed opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">happy</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">sad</span> <span class="ant-meaning">— feeling opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">day</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">night</span> <span class="ant-meaning">— time opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">light</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">dark</span> <span class="ant-meaning">— brightness opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">laugh</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">cry</span> <span class="ant-meaning">— action opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">rich</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">poor</span> <span class="ant-meaning">— wealth opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">young</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">old</span> <span class="ant-meaning">— age opposites</span></div>
+        <div class="ant-pair"><span class="ant-word">full</span> <span class="ant-vs">⚡</span> <span class="ant-word" style="color:#c2185b;">empty</span> <span class="ant-meaning">— quantity opposites</span></div>
+
+        <h4 style="color:var(--primary);margin-top:1.5rem;">📊 Three Types of Antonyms</h4>
+
+        <div class="compare-row" style="display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;">
+          <div class="compare-card" style="flex:1;min-width:180px;background:var(--bg-gray);border-radius:var(--radius-sm);padding:1rem;border-top:4px solid #1e88e5;">
+            <div style="font-weight:800;font-size:1.1rem;color:#1e88e5;">1. Gradable</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);margin:0.5rem 0;">Can be measured on a scale</div>
+            <div style="font-weight:700;">hot ↔ cold</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);">(you can be warm, cool, etc.)</div>
+          </div>
+          <div class="compare-card" style="flex:1;min-width:180px;background:var(--bg-gray);border-radius:var(--radius-sm);padding:1rem;border-top:4px solid #e91e63;">
+            <div style="font-weight:800;font-size:1.1rem;color:#e91e63;">2. Complementary</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);margin:0.5rem 0;">Either one OR the other</div>
+            <div style="font-weight:700;">alive ↔ dead</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);">(no "half alive")</div>
+          </div>
+          <div class="compare-card" style="flex:1;min-width:180px;background:var(--bg-gray);border-radius:var(--radius-sm);padding:1rem;border-top:4px solid #43a047;">
+            <div style="font-weight:800;font-size:1.1rem;color:#43a047;">3. Relational</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);margin:0.5rem 0;">Opposite from different perspective</div>
+            <div style="font-weight:700;">buy ↔ sell</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);">(one buys, the other sells)</div>
+          </div>
+        </div>
+
+        <div class="scale-container">
+          <p style="font-weight:700;">📏 Gradable Antonyms — The Temperature Scale</p>
+          <div class="scale-bar">
+            <span class="scale-item" style="background:#e53935;color:white;">🔥 boiling</span>
+            <span class="scale-arrow">→</span>
+            <span class="scale-item" style="background:#ff7043;color:white;">hot</span>
+            <span class="scale-arrow">→</span>
+            <span class="scale-item" style="background:#ffb74d;">warm</span>
+            <span class="scale-arrow">→</span>
+            <span class="scale-item" style="background:#81c784;">cool</span>
+            <span class="scale-arrow">→</span>
+            <span class="scale-item" style="background:#4fc3f7;color:white;">cold</span>
+            <span class="scale-arrow">→</span>
+            <span class="scale-item" style="background:#1565c0;color:white;">❄️ freezing</span>
+          </div>
+          <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;">Hot and cold are at opposite ends, but there are many words in between!</p>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 3: HYPONYMY ===== -->
+      <div class="rel-card">
+        <div class="rel-icon">🌳</div>
+        <div class="rel-name">Hyponymy — A "Type Of" Relationship</div>
+        <div class="rel-desc">A <strong>hyponym</strong> is a word that is a <strong>specific type</strong> of a more general word. The general word is called the <strong>hypernym</strong> (or superordinate). This is a "kind of" or "type of" relationship!</div>
+
+        <div class="lr-example">
+          <p>📝 A <strong>dog</strong> is a TYPE of <strong>animal</strong>. → dog is a hyponym of animal.</p>
+          <p>📝 A <strong>rose</strong> is a TYPE of <strong>flower</strong>. → rose is a hyponym of flower.</p>
+          <p>📝 <strong>Red</strong> is a TYPE of <strong>colour</strong>. → red is a hyponym of colour.</p>
+        </div>
+
+        <h4 style="color:var(--primary);margin-top:1rem;">🌳 Hyponymy Tree — Animals</h4>
+        <div class="hyp-tree">
+          <div class="hyp-root">🐾 ANIMAL (Hypernym)</div>
+          <div class="hyp-level">
+            <div class="hyp-item">🐕 MAMMAL<div class="hyp-examples">dog, cat, horse, cow</div></div>
+            <div class="hyp-item">🕊️ BIRD<div class="hyp-examples">eagle, sparrow, penguin</div></div>
+            <div class="hyp-item">🐟 FISH<div class="hyp-examples">shark, salmon, goldfish</div></div>
+            <div class="hyp-item">🦎 REPTILE<div class="hyp-examples">snake, lizard, turtle</div></div>
+          </div>
+        </div>
+
+        <h4 style="color:var(--primary);margin-top:1.5rem;">🌳 Hyponymy Tree — Colours</h4>
+        <div class="hyp-tree">
+          <div class="hyp-root">🎨 COLOUR (Hypernym)</div>
+          <div class="hyp-level">
+            <div class="hyp-item">🔴 RED<div class="hyp-examples">crimson, scarlet, ruby</div></div>
+            <div class="hyp-item">🔵 BLUE<div class="hyp-examples">navy, sky blue, royal blue</div></div>
+            <div class="hyp-item">🟢 GREEN<div class="hyp-examples">emerald, lime, olive</div></div>
+            <div class="hyp-item">🟡 YELLOW<div class="hyp-examples">gold, lemon, canary</div></div>
+          </div>
+        </div>
+
+        <h4 style="color:var(--primary);margin-top:1.5rem;">🌳 Hyponymy Tree — Furniture</h4>
+        <div class="hyp-tree">
+          <div class="hyp-root">🪑 FURNITURE (Hypernym)</div>
+          <div class="hyp-level">
+            <div class="hyp-item">🪑 CHAIR<div class="hyp-examples">armchair, rocking chair</div></div>
+            <div class="hyp-item">🛋️ SOFA<div class="hyp-examples">couch, loveseat, settee</div></div>
+            <div class="hyp-item">🛏️ BED<div class="hyp-examples">single bed, bunk bed</div></div>
+            <div class="hyp-item">🗄️ TABLE<div class="hyp-examples">dining table, desk</div></div>
+          </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top:1rem;">
+          <p><strong>🌟 The Hyponymy Hack!</strong> If you learn the <strong>hypernym</strong> (general word), you automatically understand many <strong>hyponyms</strong> (specific words). For example, if you know what a <strong>bird</strong> is, you already know that an eagle, sparrow, and penguin are all types of birds with feathers, wings, and beaks!</p>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 4: More Lexical Relationships ===== -->
+      <h3>📚 More Lexical Relationships</h3>
+
+      <div class="rel-card">
+        <div class="rel-icon">🔊</div>
+        <div class="rel-name">Homonyms — Same Word, Different Meaning</div>
+        <div class="rel-desc">Homonyms are words that <strong>sound the same</strong> and <strong>are spelled the same</strong>, but have <strong>different meanings</strong>!</div>
+        <div class="lr-example">
+          <p>📝 <em><strong>Bat</strong></em> — a flying animal OR a stick used in baseball</p>
+          <p>📝 <em><strong>Bank</strong></em> — a place for money OR the side of a river</p>
+          <p>📝 <em><strong>Ring</strong></em> — jewellery you wear on your finger OR the sound a phone makes</p>
+          <p>📝 <em><strong>Watch</strong></em> — a timepiece on your wrist OR to look at something</p>
+        </div>
+      </div>
+
+      <div class="rel-card">
+        <div class="rel-icon">🔊</div>
+        <div class="rel-name">Homophones — Same Sound, Different Spelling</div>
+        <div class="rel-desc">Homophones sound the <strong>same</strong> but are spelled <strong>differently</strong> and have <strong>different meanings</strong>!</div>
+        <div class="lr-example">
+          <p>📝 <em><strong>son</strong></em> (a boy child) ↔ <em><strong>sun</strong></em> (the star in the sky)</p>
+          <p>📝 <em><strong>to</strong></em> (towards) ↔ <em><strong>too</strong></em> (also) ↔ <em><strong>two</strong></em> (the number 2)</p>
+          <p>📝 <em><strong>see</strong></em> (to look) ↔ <em><strong>sea</strong></em> (the ocean)</p>
+          <p>📝 <em><strong>flower</strong></em> (a plant) ↔ <em><strong>flour</strong></em> (used for baking)</p>
+          <p>📝 <em><strong>meet</strong></em> (to encounter) ↔ <em><strong>meat</strong></em> (food from animals)</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>🌟 Memory Trick!</strong> To remember homophones, make a silly sentence: "I <em><strong>see</strong></em> the <em><strong>sea</strong></em>." or "The <em><strong>son</strong></em> played in the <em><strong>sun</strong></em>." The sillier the sentence, the easier to remember!</p>
+      </div>
+
+      <!-- ===== SECTION 5: Summary Table ===== -->
+      <h3>📊 Quick Reference — Lexical Relationships</h3>
+
+      <table class="grammar-table">
+        <tr>
+          <th>Relationship</th>
+          <th>What It Means</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td><strong>Synonymy</strong></td>
+          <td>Words with the same meaning</td>
+          <td>big = large, happy = glad</td>
+        </tr>
+        <tr>
+          <td><strong>Antonymy</strong></td>
+          <td>Words with opposite meanings</td>
+          <td>hot ↔ cold, day ↔ night</td>
+        </tr>
+        <tr>
+          <td><strong>Hyponymy</strong></td>
+          <td>A specific type of a general word</td>
+          <td>dog is a hyponym of animal</td>
+        </tr>
+        <tr>
+          <td><strong>Hypernymy</strong></td>
+          <td>A general word for specific types</td>
+          <td>animal is the hypernym of dog</td>
+        </tr>
+        <tr>
+          <td><strong>Homonymy</strong></td>
+          <td>Same word, different meanings</td>
+          <td>bat (animal) vs bat (sports)</td>
+        </tr>
+        <tr>
+          <td><strong>Homophony</strong></td>
+          <td>Same sound, different spelling/meaning</td>
+          <td>see vs sea, son vs sun</td>
+        </tr>
+      </table>
+
+      <!-- ===== QUIZ ===== -->
+      <section class="quiz-section">
+        <h3>🧠 Lexical Relationships Quiz!</h3>
+        <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">10 questions to test your knowledge!</p>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">1</span> What is a <strong>synonym</strong> of "happy"?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq1" value="A"> A) sad</label>
+            <label><input type="radio" name="lrq1" value="B"> B) <em>glad</em></label>
+            <label><input type="radio" name="lrq1" value="C"> C) angry</label>
+            <label><input type="radio" name="lrq1" value="D"> D) tired</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra1', this)">Show Answer 💡</button>
+          <div id="lra1" class="quiz-answer">✅ <strong>Answer:</strong> B — "glad" is a synonym (same meaning) of "happy". "Sad" is an antonym (opposite). <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Synonyms: big/large, fast/quick, smart/clever. They make your writing more interesting!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">2</span> What is an <strong>antonym</strong> of "hot"?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq2" value="A"> A) warm</label>
+            <label><input type="radio" name="lrq2" value="B"> B) <em>cold</em></label>
+            <label><input type="radio" name="lrq2" value="C"> C) boiling</label>
+            <label><input type="radio" name="lrq2" value="D"> D) hot</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra2', this)">Show Answer 💡</button>
+          <div id="lra2" class="quiz-answer">✅ <strong>Answer:</strong> B — "cold" is the opposite (antonym) of "hot". "Warm" and "boiling" are similar meanings (synonyms). <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Antonyms: hot/cold, big/small, fast/slow, day/night, happy/sad.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">3</span> A <strong>"dog"</strong> is a type of what?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq3" value="A"> A) plant</label>
+            <label><input type="radio" name="lrq3" value="B"> B) <em>animal</em></label>
+            <label><input type="radio" name="lrq3" value="C"> C) furniture</label>
+            <label><input type="radio" name="lrq3" value="D"> D) colour</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra3', this)">Show Answer 💡</button>
+          <div id="lra3" class="quiz-answer">✅ <strong>Answer:</strong> B — "dog" is a hyponym of "animal". A dog is a specific TYPE of animal. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Hyponymy: dog → animal, rose → flower, red → colour. The general word is the hypernym.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">4</span> What is the <strong>hypernym</strong> of "eagle", "sparrow", and "penguin"?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq4" value="A"> A) fish</label>
+            <label><input type="radio" name="lrq4" value="B"> B) <em>bird</em></label>
+            <label><input type="radio" name="lrq4" value="C"> C) mammal</label>
+            <label><input type="radio" name="lrq4" value="D"> D) reptile</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra4', this)">Show Answer 💡</button>
+          <div id="lra4" class="quiz-answer">✅ <strong>Answer:</strong> B — "bird" is the hypernym (general category). Eagle, sparrow, and penguin are all hyponyms (specific types) of bird. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Hypernym = general word at the top. Hyponym = specific word below. Tree: BIRD → eagle, sparrow, penguin.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">5</span> Which pair is a pair of <strong>homophones</strong>?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq5" value="A"> A) hot / cold</label>
+            <label><input type="radio" name="lrq5" value="B"> B) big / large</label>
+            <label><input type="radio" name="lrq5" value="C"> C) <em>see / sea</em></label>
+            <label><input type="radio" name="lrq5" value="D"> D) dog / animal</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra5', this)">Show Answer 💡</button>
+          <div id="lra5" class="quiz-answer">✅ <strong>Answer:</strong> C — "see" and "sea" sound the same but are spelled differently and have different meanings. That's a homophone! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Homophones: son/sun, to/too/two, flower/flour, meet/meat, bear/bare.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">6</span> "Big" and "large" are ____.</p>
+          <div class="options">
+            <label><input type="radio" name="lrq6" value="A"> A) <em>synonyms</em></label>
+            <label><input type="radio" name="lrq6" value="B"> B) antonyms</label>
+            <label><input type="radio" name="lrq6" value="C"> C) homonyms</label>
+            <label><input type="radio" name="lrq6" value="D"> D) hyponyms</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra6', this)">Show Answer 💡</button>
+          <div id="lra6" class="quiz-answer">✅ <strong>Answer:</strong> A — "big" and "large" have the same meaning, so they are synonyms. <span class="diff-badge diff-easy">Easy</span><div class="explain">💡 Synonyms = same meaning. Antonyms = opposite meaning. Hyponyms = type of relationship.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">7</span> Which type of antonym has NO middle ground?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq7" value="A"> A) Gradable (hot/cold)</label>
+            <label><input type="radio" name="lrq7" value="B"> B) <em>Complementary (alive/dead)</em></label>
+            <label><input type="radio" name="lrq7" value="C"> C) Relational (buy/sell)</label>
+            <label><input type="radio" name="lrq7" value="D"> D) All of them</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra7', this)">Show Answer 💡</button>
+          <div id="lra7" class="quiz-answer">✅ <strong>Answer:</strong> B — Complementary antonyms have NO middle ground. Something is either alive OR dead — you can't be "half alive". With gradable antonyms (hot/cold), you can be warm, cool, etc. <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Gradable: hot → warm → cool → cold. Complementary: alive/dead, true/false, on/off, same/different.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">8</span> "Bat" (the animal) and "bat" (the baseball stick) are ____.</p>
+          <div class="options">
+            <label><input type="radio" name="lrq8" value="A"> A) synonyms</label>
+            <label><input type="radio" name="lrq8" value="B"> B) antonyms</label>
+            <label><input type="radio" name="lrq8" value="C"> C) <em>homonyms</em></label>
+            <label><input type="radio" name="lrq8" value="D"> D) hyponyms</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra8', this)">Show Answer 💡</button>
+          <div id="lra8" class="quiz-answer">✅ <strong>Answer:</strong> C — They are homonyms: same word, same spelling, but completely different meanings! <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Homonyms: bat, bank, ring, watch, light, right, spring. Context tells you which meaning!</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">9</span> What is the hyponymy relationship?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq9" value="A"> A) words with the same meaning</label>
+            <label><input type="radio" name="lrq9" value="B"> B) words with opposite meaning</label>
+            <label><input type="radio" name="lrq9" value="C"> C) <em>a specific type of a general word</em></label>
+            <label><input type="radio" name="lrq9" value="D"> D) words that sound the same</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra9', this)">Show Answer 💡</button>
+          <div id="lra9" class="quiz-answer">✅ <strong>Answer:</strong> C — Hyponymy is a "TYPE OF" relationship. Example: A rose is a TYPE OF flower. Rose = hyponym, flower = hypernym. <span class="diff-badge diff-medium">Medium</span><div class="explain">💡 Think of it as a family tree! ANIMAL (hypernym) → DOG, CAT, HORSE (hyponyms). The general word is at the top.</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <p class="q-text"><span class="q-num">10</span> "Buy" and "sell" are what type of antonyms?</p>
+          <div class="options">
+            <label><input type="radio" name="lrq10" value="A"> A) Gradable</label>
+            <label><input type="radio" name="lrq10" value="B"> B) Complementary</label>
+            <label><input type="radio" name="lrq10" value="C"> C) <em>Relational</em></label>
+            <label><input type="radio" name="lrq10" value="D"> D) They are not antonyms</label>
+          </div>
+          <button class="btn-answer" onclick="toggleAnswer('lra10', this)">Show Answer 💡</button>
+          <div id="lra10" class="quiz-answer">✅ <strong>Answer:</strong> C — Relational antonyms describe the same situation from different perspectives. If person A buys from person B, then person B sells to person A! <span class="diff-badge diff-hard">Hard</span><div class="explain">💡 Relational antonyms: buy/sell, give/receive, teacher/student, parent/child, doctor/patient. One implies the other!</div></div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    function toggleAnswer(id, btn) {
+      const a = document.getElementById(id);
+      if (a.classList.contains('show')) { a.classList.remove('show'); btn.textContent = 'Show Answer 💡'; }
+      else { a.classList.add('show'); btn.textContent = 'Hide Answer 🙈'; }
+    }
+  </script>
+  <footer><p>&copy; 2026 <span>KidRead</span>. Designed with &hearts; for curious young minds.</p></footer>
+</body>
+</html>
